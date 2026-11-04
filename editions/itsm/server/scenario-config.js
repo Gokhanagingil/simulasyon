@@ -50,6 +50,8 @@ export function validateScenario(input) {
     if(ci.kind==='animal'){string(ci.identity,'Hayvan kimliği',80);string(ci.needs,'Kurgusal oyun ihtiyacı',2000);if(!roles.has(ci.owner)||!Array.isArray(ci.services)||ci.services.some(id=>!services.has(id))||!Array.isArray(ci.changeHistory))fail(400,`${ci.id}: canlı CI sahibi, hizmetleri veya geçmişi geçersiz.`);}
 
     if (!zones.has(ci.zone) || (ci.dependsOn && !cis.has(ci.dependsOn))) fail(400, `${ci.id}: bölge veya bağımlılık bulunamadı.`);
+    // CI sahibi (kaydın doğruluğundan hesap veren rol) isteğe bağlıdır; tanımlıysa gerçek bir rol olmalı.
+    if (ci.owner !== undefined && !roles.has(ci.owner)) fail(400, `${ci.id}: CI sahibi bir rol olmalı.`);
   }
   const priorities = new Set();
   for (const policy of pack.slaPolicies) {

@@ -89,7 +89,7 @@ Ayrıntılı kullanım için bkz. [AI-EGITMEN.md](AI-EGITMEN.md).
 
 | Faz | İçerik | Bitti sayılması için |
 |---|---|---|
-| 2 | Senaryo v2'nin yazılması ve motora uyarlanması | Beş perde JSON'da hazır; her süreç bir katılımcı kararıyla işliyor; testler yeşil. **Durum (4 Kasım):** Perde 0–2 ve perde dersleri hazır, bkz. [SENARYO-V2.md](SENARYO-V2.md). Perde 3–4 bekliyor. |
+| 2 | Senaryo v2'nin yazılması ve motora uyarlanması | Beş perde JSON'da hazır; her süreç bir katılımcı kararıyla işliyor; testler yeşil. **Durum (4 Kasım):** 150 dakikalık taslak hazır (beş perde, ara, 13 kart, perde dersleri, CI sahipliği); motorda uçtan uca oynanıyor. Bkz. [SENARYO-V2.md](SENARYO-V2.md). İnsan provası bekliyor. |
 | 3 | "Vay" katmanı: savaş odası modu, CMDB etki haritası, gün sonu belgeseli | Üçü tarayıcıda ekran görüntüsüyle kanıtlanmış. |
 | 4 | Gerçek insansı ses (TTS sağlayıcısı) ve sesli soru (mikrofon). Yönetmen modu: yapay zekâ olay yayınlamayı önerir, eğitmen tek dokunuşla onaylar. Takılan role ipucu verir. | Seçilen sesle üç örnek metnin dinleme testi; 2 saniyenin altında yanıt gecikmesi. |
 | 5 | Niles entegrasyonu: Mavi Vadi tenant'ı, katalog, CI'lar, SLA politikaları, rol başına test kullanıcıları. Simülasyon Niles kaydının durumunu ve SLA ihlalini okur; Defne bunu anlatır. | Niles'ta açılan gerçek bir kaydın SLA ihlali simülasyon ekranında ve anlatımda görünüyor. |
@@ -100,6 +100,7 @@ Ayrıntılı kullanım için bkz. [AI-EGITMEN.md](AI-EGITMEN.md).
 1. **Ses sağlayıcısı ve bütçe.** Ücretsiz seçenek, Edge'in doğal Türkçe sesleri; sınırlı tonlama yapıyor ama ek maliyeti yok. Daha insansı seçenekler ElevenLabs, OpenAI veya Google ve Azure'un nöral Türkçe sesleri; hepsi ücretli. Önerim: üç örnek metinle sesleri kör dinleme testinde karşılaştırıp siz seçmeniz.
 2. **Claude API anahtarı ve aylık tavan.** Claude Pro aboneliği uygulama içi API çağrılarını karşılamaz. Kaba tahmin (doğrulanmadı): soru başına birkaç kuruş; 200 soruluk bir atölye birkaç dolar. Daha hızlı yanıt için Haiku sınıfı bir model de seçilebilir; bu tercih sizin.
 3. **Yayın ortamı.** Mevcut yayın ChatGPT Sites üzerinde ve Claude oraya erişemiyor. Kod zaten Cloudflare Worker ve D1 için yazılmış; kendi Cloudflare hesabınız en kısa yol.
-4. **Senaryo süresi:** 150 dakika mı, 90 dakika mı, yoksa ikisi birden mi?
+4. ~~**Senaryo süresi**~~ **Karar (4 Kasım 2026):** 150 dakika. Kısa sürüm şimdilik yok.
+7. **Kişiler CI mı?** v1'den gelen Elif (bakıcı) ve "Yetkin rehber ekibi" CI olarak modellenmiş. Öneri: v2'de bunları CI olmaktan çıkarıp CI sahibi ve sorumlusu olarak göstermek. Niles'ta CI-ELIF test kaydı bulunduğu için karar sizde.
 5. **Niles erişimi.** ~~Ağ izni ve ortam değişkenleri~~ tamamlandı; giriş doğrulandı (4 Kasım). Hesabın kiracısının Mavi Vadi eğitim alanı olup olmadığını sizin teyit etmeniz gerekiyor.
 6. **PR #4.** Taslak durumda ve main'e merge yetkisi verilmedi. Bu dal PR #4'ün üzerine kuruldu. Merge kararı sizde.

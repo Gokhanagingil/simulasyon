@@ -1,8 +1,8 @@
 {
   "id": "itsm-v2",
-  "version": "2.0.0-taslak.1",
-  "name": "ITSM · Büyük Açılış Günü (Perde 0–2)",
-  "description": "Mavi Vadi’nin büyük açılış günü. Kapıda turnike kuyruğu, katalogdan gelen bir rehber talebi, sesini yükselten bir sponsor ve çitteki boşluğu “açık ofis” sanan aslan Atlas. Önce hizmet, sonra kayıt, en son ekran.",
+  "version": "2.0.0-taslak.2",
+  "name": "ITSM · Büyük Açılış Günü",
+  "description": "Mavi Vadi’nin büyük açılış günü. Kapıda turnike kuyruğu, katalogdan gelen bir rehber talebi, sesini yükselten bir sponsor, çitteki boşluğu “açık ofis” sanan aslan Atlas ve havuzu üçüncü kez durgunlaşan su aygırı Mümtaz. Önce hizmet, sonra kayıt, en son ekran.",
   "engine": "itsm",
   "roles": [
     {
@@ -13,11 +13,11 @@
       "color": "forest",
       "goal": "Açılış gününün sözünü koru: güvenli, erişilebilir ve zamanında bir park.",
       "responsibility": "İş önceliğini uzlaştırır, büyük olayda liderin yetkisini destekler ve paydaşlara verilen sözü sahiplenirsin.",
-      "briefing": "Sponsor Bay Kaan bugün sık sık parkın yarısını finanse ettiğini hatırlatacak. Memnuniyeti önemli; ama öncelik tablosunda unvan yok. Büyük olayda lider sen olmak zorunda değilsin. Paydaş görevlerini (ör. bir okulun bilgilendirilmesi) sen sahiplenirsin.",
+      "briefing": "Sponsor Bay Kaan bugün sık sık parkın yarısını finanse ettiğini hatırlatacak. Memnuniyeti önemli; ama öncelik tablosunda unvan yok. Büyük olayda lider sen olmak zorunda değilsin. Paydaş görevlerini (ör. bir okulun bilgilendirilmesi) sen sahiplenirsin. Gün sonunda ekip tek bir iyileştirme seçer; sahibi, ölçütü ve kontrol tarihi olmayan bir söz iyileştirme sayılmaz.",
       "authority": "Karar: hizmet kapsamı, iş önceliği ve paydaş görevleri. Yapamam: değişiklik onayı, teknik uygulama, saha kabulü.",
       "steps": "R2’den iş etkisini, R8’den bekleme ölçümünü iste; sponsora gerekçeli bir saat ver.",
       "partners": "R2 ziyaretçi etkisini; R3 saha durumunu; R6 değişiklik riskini; R8 ölçümü getirir.",
-      "output": "Öncelik gerekçesini ve paydaşa verilen sözü kayda yaz."
+      "output": "Öncelik gerekçesini ve paydaşa verilen sözü kayda yaz. Gün sonu: seçilen iyileştirme ve sahibi."
     },
     {
       "id": "R2",
@@ -27,11 +27,11 @@
       "color": "sage",
       "goal": "Tek temas noktası ol; olayı talepten ayır, doğru kaydı doğru ekibe aktar.",
       "responsibility": "Çağrıları kaydeder, ilişkilendirir, etki ve aciliyetle önceliklendirir, ziyaretçiye anlaşılır durum mesajı verirsin.",
-      "briefing": "Giriş kalabalıklaştıkça telefonlar da susmayacak. Arızalı bir şey yoksa ve kişi katalogdaki bir hizmeti istiyorsa bu bir taleptir. Aynı CI için gelen çağrıları birbirine bağlayabilirsin. Büyük olayda dış duyuru metni senin masandan çıkar; ama ritmi lider belirler.",
+      "briefing": "Giriş kalabalıklaştıkça telefonlar da susmayacak. Arızalı bir şey yoksa ve kişi katalogdaki bir hizmeti istiyorsa bu bir taleptir. Aynı CI için gelen çağrıları birbirine bağlayabilirsin. Büyük olayda dış duyuru metni senin masandan çıkar; ama ritmi lider belirler. Portal ve rehber ekibi CI’larının sahibi sensin. Turnike için bulunan geçici çözüm şu an yalnız senin notlarında duruyor.",
       "authority": "Karar: kayıt türü, ilk sınıflandırma ve ziyaretçiye verilen mesaj. Yapamam: değişiklik onayı, teknik uygulama, alanı yeniden açma.",
       "steps": "İlk kaydı üstlen; ilişkili çağrıları bağla; ziyaretçiye ne olduğunu ve ne zaman haber vereceğini söyle.",
       "partners": "R3/R4 çözüm ekipleri; R1 hizmet sahibi; R5 tekrarları araştırır; R8 bekleme ölçümü.",
-      "output": "Ana kayıt, bağlı çağrı sayısı ve ziyaretçiye verilen mesaj."
+      "output": "Ana kayıt, bağlı çağrı sayısı ve ziyaretçiye verilen mesaj. Gün sonu: geçici çözümün bilgi taslağı."
     },
     {
       "id": "R3",
@@ -41,9 +41,9 @@
       "color": "amber",
       "goal": "Ziyaretçiyi ve hayvanı gözeterek hizmeti sahada güvenle sürdür.",
       "responsibility": "Gözlemi yorumdan ayırır, erişimi kontrol eder, alternatif rotayı açar ve yeniden açmadan önce sahayı teyit edersin.",
-      "briefing": "Güvenlik pazarlık konusu değildir: saha teyidi olmadan kapalı alan açılmaz. Yan kapı K2 elle bilet kontrolüyle açılabilir. Savan rotası K1 kapısından kapatılabilir; kuş alanı rotası alternatif olarak hazırdır. Fiziksel hayvan müdahalesi yoktur.",
+      "briefing": "Güvenlik pazarlık konusu değildir: saha teyidi olmadan kapalı alan açılmaz. Yan kapı K2 elle bilet kontrolüyle açılabilir. Savan rotası K1 kapısından kapatılabilir; kuş alanı rotası alternatif olarak hazırdır. Fiziksel hayvan müdahalesi yoktur. Çit, habitat, Elif ve hayvan CI’larının sahibi sensin. Mümtaz yalnız su dolaşırken ve Elif yanındayken sessiz gözleme uygundur; gözlemi ertelemek başarısızlık değildir. Sessiz gözlem 12.30–13.00 arası.",
       "authority": "Karar: alanı kapatma, alternatif rota, saha teyidi. Yapamam: değişiklik onayı, teknik uygulama, bütçe.",
-      "steps": "Sahada ne gördüğünü kısa yaz; rota kararını R2’ye bildir; onarım bitince bağımsız teyit ver.",
+      "steps": "Sahada ne gördüğünü kısa yaz; rota kararını R2’ye bildir; onarım bitince bağımsız teyit ver. Değişiklik penceresinin gözlem saatiyle çakışıp çakışmadığını CAB’da sor.",
       "partners": "R4 onarım; R2 ziyaretçi iletişimi; R1 hizmet sahibi; R6 değişiklik.",
       "output": "Saha gözlemi, rota kararı ve yeniden açma teyidi."
     },
@@ -55,9 +55,9 @@
       "color": "blue",
       "goal": "Teknik parçayı ve uçtan uca hizmeti birlikte geri getir.",
       "responsibility": "CI ilişkilerini inceler, olay müdahalesini yürütür ve onaylı değişikliği uygularsın.",
-      "briefing": "Turnike kart okuyucusu yeniden başlatınca dönüyor; bu ay üçüncü kez duruyor. Çit onarımı için iki teknisyenin var ve geçici panel takviyesi bir değişikliktir. En deneyimli usta sensin; ellerin onarımla doluyken herkesi yönetmeye çalışma.",
+      "briefing": "Turnike kart okuyucusu yeniden başlatınca dönüyor; bu ay üçüncü kez duruyor. Çit onarımı için iki teknisyenin var ve geçici panel takviyesi bir değişikliktir. En deneyimli usta sensin; ellerin onarımla doluyken herkesi yönetmeye çalışma. Turnike, ağ, sensör, pompalar, B1 ve PA-1’in CI sahibi sensin; bu kayıtların doğruluğundan sen hesap verirsin. Saha ölçümün: P1 de P2 de B1’den besleniyor ve B1 park ağını da besliyor.",
       "authority": "Karar: teknik seçenek, test ve geri dönüş planı. Yapamam: kendi değişikliğimi onaylama, kendi saha kabulümü yapma.",
-      "steps": "Geçici çözümü ve kalıcı işi ayır; değişiklik için risk ve geri dönüş notunu R6’ya ver.",
+      "steps": "Geçici çözümü ve kalıcı işi ayır; değişiklik için risk ve geri dönüş notunu R6’ya ver. Değişiklik bitince CMDB ilişkisini sahada doğrula ve kaydı onayla.",
       "partners": "R3 saha teyidi; R5 tekrar eden arıza; R6 değişiklik; R7 tedarikçi.",
       "output": "Uygulanan çözüm, test sonucu ve geri dönüş planı."
     },
@@ -69,11 +69,11 @@
       "color": "purple",
       "goal": "Tekrarı görünür kıl; büyük olayın hafızasını tut.",
       "responsibility": "Olayları ilişkilendirir, problem adaylarını işaretler ve büyük olay boyunca zaman çizelgesini tutarsın.",
-      "briefing": "Bugün kök neden aramanın günü değil; ama turnikenin bu ay üçüncü kez durduğunu kaydet. Büyük olayda zaman çizelgesini sen tutarsın: kim, ne zaman, hangi kararı verdi. Kapanıştaki incelemede bu çizelge esas alınır.",
+      "briefing": "Bugün kök neden aramanın günü değil; ama turnikenin bu ay üçüncü kez durduğunu kaydet. Büyük olayda zaman çizelgesini sen tutarsın: kim, ne zaman, hangi kararı verdi. Kapanıştaki incelemede bu çizelge esas alınır. Bu hafta üç pompa kesintisi var ve üçü de “yeniden başlatıldı” notuyla kapanmış. Bu not bir kök neden değildir.",
       "authority": "Karar: problem adayı ve olay zaman çizelgesi. Yapamam: değişiklik onayı, teknik uygulama, kendi kaydımı kapatma.",
-      "steps": "Bağlı çağrıları say; tekrar örüntüsünü not et; büyük olay kararlarını saatiyle yaz.",
+      "steps": "Bağlı çağrıları say; tekrar örüntüsünü not et; büyük olay kararlarını saatiyle yaz. Olayları problem kaydında birleştir; CMDB ilişkilerini izleyerek ortak noktayı ara.",
       "partners": "R2 tekrar eden çağrılar; R4 teknik kanıt; R6 değişiklik kaydı; R8 ölçüm.",
-      "output": "Problem adayı notu ve büyük olay zaman çizelgesi."
+      "output": "Problem adayı notu ve büyük olay zaman çizelgesi. Bilinen hata kaydı: neden, geçici çözüm, etkilenen CI sahipleri."
     },
     {
       "id": "R6",
@@ -83,11 +83,11 @@
       "color": "clay",
       "goal": "Hız ile kontrolü birlikte sağla.",
       "responsibility": "Değişiklik türünü ve yetkisini belirler; risk, geri dönüş ve uygulama sonrası incelemeyi sahiplenirsin.",
-      "briefing": "Korsan papağan her şeye “Onaylandı!” der; yetkili değildir. Sponsorun acelesi de onay değildir. Acil değişiklik hızlıdır ama kayıtsız değildir. Bu atölyede acil değişiklik kurulu (ECAB) sensin ve telefonla ulaşılabilirsin. Normal CAB perşembe toplanıyor.",
+      "briefing": "Korsan papağan her şeye “Onaylandı!” der; yetkili değildir. Sponsorun acelesi de onay değildir. Acil değişiklik hızlıdır ama kayıtsız değildir. Bu atölyede acil değişiklik kurulu (ECAB) sensin ve telefonla ulaşılabilirsin. Normal CAB perşembe toplanıyor. Pompa için kalıcı düzeltme acil değil; normal değişiklik olarak CAB’a gelir. Bir CI’ya dokunan değişiklikte etki analizinde çıkan CI’ların sahiplerini masaya çağır.",
       "authority": "Karar: değişiklik türü ve onayı. Yapamam: teknik uygulama, bağımsız saha teyidi.",
       "steps": "Risk ve geri dönüş notunu iste; kararını, gerekçesini ve inceleme tarihini kayda yaz.",
       "partners": "R4 uygular; R3 sonucu teyit eder; R1 öncelik; R5 zaman çizelgesi.",
-      "output": "Onay kararı, gerekçe ve uygulama sonrası inceleme kaydı."
+      "output": "Onay kararı, gerekçe ve uygulama sonrası inceleme kaydı. CAB kararı: katılımcılar, pencere, test ve geri dönüş."
     },
     {
       "id": "R7",
@@ -97,7 +97,7 @@
       "color": "mint",
       "goal": "Müşteriye verilen sözü ekip ve tedarikçi taahhütleriyle destekle.",
       "responsibility": "Tedarikçi sözleşmesini (UC), iç ekip hedefini (OLA) ve parça hazırlığını takip edersin.",
-      "briefing": "Çit tedarikçisi 30 dakikada sahada olacağını söylüyor; müşteri hedefi bundan kısa. Tedarikçi gecikmesi müşteri SLA saatini durdurmaz. Turnike bakım sözleşmesinde yerinde müdahale yok, yalnız uzaktan destek var.",
+      "briefing": "Çit tedarikçisi 30 dakikada sahada olacağını söylüyor; müşteri hedefi bundan kısa. Tedarikçi gecikmesi müşteri SLA saatini durdurmaz. Turnike bakım sözleşmesinde yerinde müdahale yok, yalnız uzaktan destek var. Bağımsız besleme hattı için kablo seti depoda hazır; ek tedarik gerekmez. Pompa üreticisinin garantisi pano kaynaklı arızaları kapsamıyor.",
       "authority": "Karar: tedarikçi çağrısı ve parça hazırlığı. Yapamam: değişiklik onayı, bütçe.",
       "steps": "Tedarikçi süresini müşteri hedefiyle karşılaştır; açığı lidere söyle.",
       "partners": "R4 parça uyumu; R1 öncelik; R8 hedef ölçümü.",
@@ -111,11 +111,11 @@
       "color": "slate",
       "goal": "Yeşil panonun arkasındaki gerçek deneyimi görünür kıl.",
       "responsibility": "SLA, bekleme süresi ve iletişim ritmini ölçer; gün sonunda ne olduğunu sayılarla anlatırsın.",
-      "briefing": "Bugün ölçtüğün şey yeşil pano değil, kapıdaki bekleme. Çağrıları ana kayda bağlamak SLA’yı saklamak değildir; etkilenen kişi sayısı ana kayıtta kalmalı. Büyük olayda beş dakikayı geçen her sessizliği not et.",
+      "briefing": "Bugün ölçtüğün şey yeşil pano değil, kapıdaki bekleme. Çağrıları ana kayda bağlamak SLA’yı saklamak değildir; etkilenen kişi sayısı ana kayıtta kalmalı. Büyük olayda beş dakikayı geçen her sessizliği not et. Gün sonu raporunda SLA yüzdesi tek başına yetmez: bekleme süresini, durum bildirimi aralıklarını ve ertelenen hizmetleri de yaz.",
       "authority": "Karar: ölçüt ve gözlem. Yapamam: SLA geçmişini değiştirme, teknik uygulama.",
       "steps": "Kuyruk ve bekleme süresini not et; durum bildirimlerinin saatlerini kaydet.",
       "partners": "R2 ziyaretçi teyidi; R5 zaman çizelgesi; R1 hizmet sahibi.",
-      "output": "Bekleme, SLA ve iletişim ritmi gözlemi."
+      "output": "Bekleme, SLA ve iletişim ritmi gözlemi. Gün sonu: SLA ve deneyim karşılaştırması."
     }
   ],
   "zones": [
@@ -288,6 +288,44 @@
         "mood": "calm",
         "text": "Siren sustu, nefes alalım. Büyük olay lideriniz kimdi ve neden o kişiydi? Okul ilk durum bildirimini kaçıncı dakikada aldı ve sonrasında telefon yine çaldı mı? Bir papağanın sesiyle yetkili bir onay arasındaki farkı kayıtta nasıl gösterdiniz? Ve en zor soru: savanı yeniden açma kararını kim, hangi kanıtla verdi?"
       }
+    },
+    {
+      "id": "ARA",
+      "name": "Ara",
+      "minutes": 10,
+      "description": "Yeni kart gönderilmez. Açık kayıtların SLA saati işlemeye devam eder."
+    },
+    {
+      "id": "P3",
+      "name": "Perde 3 · Mümtaz’ın sessizliği",
+      "minutes": 45,
+      "description": "Problem, CMDB etki analizi, CI sahipliği ve normal değişiklik (CAB).",
+      "lesson": {
+        "title": "Haritanın sahibi",
+        "mood": "serious",
+        "text": "Aradan döndük ve yeni bir soru soruyoruz. Olay yönetimi yangını söndürür; problem yönetimi yangının neden tekrar çıktığını sorar. Aynı arıza üçüncü kez geliyorsa bu artık şanssızlık değildir. Bu perdede iki aracınız var. Birincisi CMDB: parçaların listesi değil, aralarındaki bağların haritası. Bir parçayı seçip “bu durursa başka neler durur?” diye sorabilirsiniz. İkincisi sahiplik: her CI’nın bir sahibi vardır. Kaydın doğru kalmasından o hesap verir ve o parçaya dokunan her değişiklikte ona sorulur. Sahibi olmayan bir harita, kimsenin bakmadığı bir haritadır. Son olarak, acele yoksa değişiklik normal yoldan gider: kurul olası zararı, nasıl deneneceğini, işler ters giderse nasıl geri alınacağını ve en uygun saati birlikte konuşur."
+      },
+      "review": {
+        "title": "Perde 3 değerlendirmesi",
+        "mood": "calm",
+        "text": "Perdeyi kapatırken üç soru. İki pompanın neden birlikte durduğunu ilk kim, hangi kayda bakarak gördü? Kurul masasında kimler vardı, kim eksikti ve eksik olan kişi neyi biliyordu? Değişiklik bittiğinde haritayı kim düzeltti ve doğru olduğunu nereden biliyoruz?"
+      }
+    },
+    {
+      "id": "P4",
+      "name": "Perde 4 · Gün sonu",
+      "minutes": 20,
+      "description": "SLA raporu, bilgi aktarımı ve sürekli iyileştirme.",
+      "lesson": {
+        "title": "Sayılar ve hikâye",
+        "mood": "warm",
+        "text": "Son perdedeyiz; günü birlikte değerlendireceğiz. SLA hedefleri önemlidir ama tek başına yetmez. Bir kayıt zamanında kapanmış olabilir, ziyaretçi yine de kötü bir gün geçirmiş olabilir; tersi de mümkün. Bu yüzden sayılara ve hikâyeye birlikte bakacağız. Ardından bugün öğrendiklerimizi yarınki ekibe aktaracağız ve bir iyileştirme seçeceğiz. Yalnızca bir tane; çünkü on iyileştirme sözü çoğu zaman hiç iyileştirme olmaması demektir."
+      },
+      "review": {
+        "title": "Gün sonu değerlendirmesi",
+        "mood": "calm",
+        "text": "Son soru turu. Bugün en uzun kim bekledi ve ona ne söylendi? Seçtiğiniz iyileştirmenin sahibi kim ve ne zaman ölçeceğiz? Ve işinize döndüğünüzde, sahibi olmayan hangi kaydı ilk siz sahipleneceksiniz?"
+      }
     }
   ],
   "guides": [
@@ -332,6 +370,24 @@
       "title": "Değişiklik türleri",
       "category": "Değişiklik",
       "content": "Standart: önceden onaylı, düşük riskli, tekrar eden iş. Normal: risk değerlendirmesi ve CAB ya da yetkili onayı. Acil: hizmeti korumak için hızlandırılmış yetkili karar (ECAB), kayıt ve uygulama sonrası inceleme. Hız kuralı değiştirmez; yalnız sırasını değiştirir."
+    },
+    {
+      "id": "G8",
+      "title": "CMDB ve CI sahipliği",
+      "category": "CMDB",
+      "content": "CI, hizmeti sunmak için yönetilmesi gereken her bileşendir: pompa, ağ, çit, hatta bir hayvan. CMDB bu bileşenleri ve aralarındaki ilişkileri tutar; değeri listede değil ilişkilerdedir. Etki analizi bir CI’dan başlayıp ona bağlı CI’ları ve hizmetleri izler. Her CI’nın bir sahibi vardır: kaydın doğruluğundan hesap verir, ona dokunan değişikliklerde sorulur ve değişiklik sonrası kaydı doğrular. Hizmet sahibi, CI sahibi ve CI’ya bakan kişi aynı kavram değildir."
+    },
+    {
+      "id": "G9",
+      "title": "Problem ve bilinen hata",
+      "category": "Problem",
+      "content": "Olay hizmeti geri getirir; problem tekrarın nedenini arar. Tekrar eden olaylar bir problem kaydında birleştirilir. Neden bulunup geçici çözüm belgelendiğinde bilinen hata kaydı açılır. Kalıcı düzeltme bir değişiklikle yapılır; problem, düzeltme doğrulanınca kapanır."
+    },
+    {
+      "id": "G10",
+      "title": "Gün sonu",
+      "category": "İyileştirme",
+      "content": "SLA sonuçları deneyim ölçümleriyle birlikte okunur: bekleme, iletişim aralıkları, ertelenen hizmetler. Doğrulanmış geçici çözümler bilgi makalesine dönüşür ve yazan dışında biri tarafından gözden geçirilir. İyileştirme kaydı tek bir hedef, sahip, ölçüt ve kontrol tarihi içerir."
     }
   ],
   "events": [
@@ -611,6 +667,333 @@
       ],
       "requireBreach": false,
       "finale": false
+    },
+    {
+      "id": "A3-PUMP",
+      "minute": 87,
+      "title": "Mümtaz’ın havuzu yine durgun",
+      "process": "Olay · Geçici çözüm",
+      "recordType": "incident",
+      "priority": "P2",
+      "zone": "water",
+      "serviceId": "SVC-WATER",
+      "ciId": "CI-P1",
+      "message": "Ana pompa P1 bu hafta üçüncü kez durdu. Havuzun suyu durgunlaştı; Mümtaz sessiz köşesine çekildi. Gözlem penceresinde 40 kişilik bir grup bekliyor. Panoda yeşil bir satır var: “Yedek pompa P2 hazır.” Ama P2 de çalışmıyor.",
+      "information": "P1 ve P2 aynı dakikada durdu. Önceki iki kesinti “pompa yeniden başlatıldı” notuyla kapatılmış. Pano sıfırlanınca su yaklaşık beş dakikada döner. Elif, Mümtaz’ın bu durumda gözleme uygun olmadığını söylüyor. Penguen rotası alternatif olarak açılabilir.",
+      "expected": "Olayı geçici çözümle kapat: su dolaşımını geri getir, gözlemi ertele, grubu alternatif rotaya al ve net bir mesaj ver. Tekrarı bir problem kaydına bağla; geçici çözümü kalıcı çözüm sanma.",
+      "choices": [
+        {
+          "id": "A3-PUMP-1",
+          "label": "Geçici çözüm uygula, gözlemi ertele, grubu penguen rotasına al ve tekrarı problem kaydına bağla",
+          "result": "Su yeniden dolaşıyor. Grup penguenleri izlerken Mümtaz’a zaman tanındı. Olay geçici çözümle kapandı ve problem kaydına bağlandı.",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A3-PUMP-2",
+          "label": "Pompayı yeniden başlat ve olayı “çözüldü” diye kapat",
+          "result": "Su döndü; not yine “yeniden başlatıldı”. Dördüncü kesintinin tarihi henüz belli değil, ama geleceği belli.",
+          "score": 2,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A3-PUMP-3",
+          "label": "Grup beklemesin; gözlemi yine de aç",
+          "result": "Mümtaz suyun dibine çekildi, grup on dakika boş havuza baktı. Hizmet verilmiş göründü ama deneyim yaşanmadı.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "Olay kapandı diye sorun da çözülmüş olur mu?",
+      "effect": "water",
+      "prerequisites": [],
+      "requireBreach": false,
+      "finale": false
+    },
+    {
+      "id": "A3-PRB",
+      "minute": 93,
+      "title": "Üçüncü kez: problem kaydı",
+      "process": "Problem · CMDB etki analizi",
+      "recordType": "problem",
+      "priority": "P2",
+      "zone": "utilities",
+      "serviceId": "SVC-WATER",
+      "ciId": "CI-B1",
+      "message": "Problem masasında üç olay kaydı yan yana duruyor. Üçü de pompa, üçünün notu da “yeniden başlatıldı”. CMDB’de P2’nin adı “Yedek pompa”. Biri soruyor: “Yedek varken iki pompa aynı anda nasıl durur?”",
+      "information": "CMDB ilişkileri: P1 → B1 ve P2 → B1. B1 park ağını da besliyor; ağa turnike, rezervasyon portalı, çit sensörü ve PA-1 bağlı. P2 geçen yıl en yakın pano olduğu için B1’e bağlanmış ve bu karar hiçbir CI sahibine sorulmamış.",
+      "expected": "Olayları problem kaydında birleştir. CMDB’de pompalardan B1’e, B1’den ona bağlı CI ve hizmetlere doğru etki analizi yap. Ortak tek arıza noktasını bilinen hata olarak kaydet, geçici çözümü yaz, bulguyu CI sahipleriyle doğrula ve kalıcı düzeltme için değişiklik iste.",
+      "choices": [
+        {
+          "id": "A3-PRB-1",
+          "label": "Olayları birleştir, CMDB etki analiziyle ortak bağımlılığı bul, bilinen hata aç ve kalıcı düzeltme değişikliği iste",
+          "result": "“Yedek” sanılan pompanın aynı panoya bağlı olduğu ortaya çıktı. Bilinen hata kaydı geçici çözümü ve etkilenen CI sahiplerini listeliyor. Kalıcı düzeltme onaylandı ve doğrulandı.",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": [
+            "A3-CAB"
+          ]
+        },
+        {
+          "id": "A3-PRB-2",
+          "label": "P1’i yeni bir pompayla değiştir",
+          "result": "Yeni pompa geldi, eski pano yerinde kaldı. Bir sonraki dalgalanmada iki pompa yine birlikte duracak.",
+          "score": 1,
+          "resolve": false,
+          "requiresResolved": []
+        },
+        {
+          "id": "A3-PRB-3",
+          "label": "Tekrar ederse yine yeniden başlatırız; problem kaydına gerek yok",
+          "result": "Problem görünmez kaldı. Teknik ekip her hafta aynı yangını söndürmeye devam ediyor.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "“Yeniden başlatıldı” notu neden bir kök neden değildir?",
+      "effect": "power",
+      "prerequisites": [
+        "A3-PUMP"
+      ],
+      "requireBreach": false,
+      "finale": false
+    },
+    {
+      "id": "A3-CAB",
+      "minute": 103,
+      "title": "Kurul toplanıyor: P2’yi B1’den ayır",
+      "process": "Normal değişiklik · CAB · CI sahipliği",
+      "recordType": "change",
+      "priority": "P2",
+      "zone": "utilities",
+      "serviceId": "SVC-WATER",
+      "ciId": "CI-B1",
+      "message": "Teknik bakım kalıcı düzeltme öneriyor: P2’yi B1’den ayırıp bağımsız bir besleme hattına almak. Değişiklik B1’e dokunuyor. Kurula kimlerin çağrılacağı, ne zaman uygulanacağı ve işler ters giderse ne yapılacağı henüz belli değil. Pencerenin önünden bir ses: “Onaylandı!”",
+      "information": "Uygulama sırasında B1 yaklaşık 3 dakika kapanır; bu sürede park ağı, turnike, portal, çit sensörü ve PA-1 de etkilenir. Geri dönüş: eski bağlantıya dönmek 5 dakika sürer. Test: iki pompayı ayrı ayrı kapatıp akışı ölçmek. Değişiklik için en uygun pencere gözlem saatinden sonrası.",
+      "expected": "Normal değişiklik olarak kurula getir. Etki analizinde çıkan CI’ların sahiplerini (teknik bakım, saha ve hayvan bakımı, hizmet masası) çağır. Risk, test, geri dönüş ve pencereyi birlikte belirle; sessiz gözlemle çakışmayan bir zaman seç. CI sahibinin CMDB’yi doğrulamasını kapanış koşulu yap.",
+      "choices": [
+        {
+          "id": "A3-CAB-1",
+          "label": "Normal değişiklik: etkilenen CI sahipleriyle kurul, test ve geri dönüş planı, gözlem dışı pencere; kapanışta CMDB doğrulaması",
+          "result": "Kurul on dakikada karar verdi. Hizmet masası pencere için duyuruyu hazırladı, saha ekibi Mümtaz’ın sessiz saatini korudu. Değişiklik uygulandı ve iki pompa ayrı ayrı test edildi.",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": [
+            "A3-CMDB"
+          ]
+        },
+        {
+          "id": "A3-CAB-2",
+          "label": "Acil değişiklik say ve hemen uygula",
+          "result": "Kimse beklemediği için turnike ve portal da üç dakika karardı; gözlem tam o sırada başlıyordu. Acil olmayan iş acele yapılınca yeni bir olay doğdu.",
+          "score": 1,
+          "resolve": false,
+          "requiresResolved": []
+        },
+        {
+          "id": "A3-CAB-3",
+          "label": "Standart değişiklik say; teknisyen uygun bir anda yapsın",
+          "result": "Bu, önceden onaylanmış bir iş değildi. Kimseye haber verilmedi; kayıtta ne etki ne de geri dönüş yazıyor.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "Bir CI’ya dokunan değişiklikte neden ona bağlı CI’ların sahipleri de masada olmalı?",
+      "effect": "change",
+      "prerequisites": [
+        "A3-PRB"
+      ],
+      "requireBreach": false,
+      "finale": false
+    },
+    {
+      "id": "A3-CMDB",
+      "minute": 115,
+      "title": "Haritayı kim düzeltir?",
+      "process": "CMDB · CI sahipliği · Değişiklik kapanışı",
+      "recordType": "task",
+      "priority": "P3",
+      "zone": "utilities",
+      "serviceId": "SVC-WATER",
+      "ciId": "CI-P2",
+      "message": "İş bitti; iki pompa artık ayrı beslemede. CMDB’de ise P2 hâlâ B1’e bağlı görünüyor. Teknisyen “Ben bağladım, ben düzeltirim” diyor. Değişiklik yetkilisi “CMDB benim işim değil” diyor. Korsan, şaşırtıcı biçimde, hiçbir şey demiyor.",
+      "information": "P2’nin ve B1’in CI sahibi teknik bakım rolü. Güncellemeyi kim yaparsa yapsın, kaydın doğruluğundan CI sahibi hesap verir; değişiklik sahibin doğrulamasından sonra kapanır. Geçen yılki bağlantı tam da bu adım atlandığı için “yedek” adıyla kaldı.",
+      "expected": "CMDB güncellemesini değişikliğin kapanış adımı yap. CI sahibi ilişkiyi sahada doğrulasın ve kaydı onaylasın; “yedek” adını gerçek ilişkiye göre düzelt. Benzer değişiklikler için kapanış listesine CI sahibi onayını ekle.",
+      "choices": [
+        {
+          "id": "A3-CMDB-1",
+          "label": "CI sahibi ilişkiyi sahada doğrulasın ve CMDB’yi güncellesin; bu adım kapanış listesine girsin",
+          "result": "P2’nin kaydı artık gerçeği söylüyor: bağımsız besleme, sahibi teknik bakım, son doğrulama bugün. Değişiklik kapanış listesine “CI sahibi onayı” satırı eklendi.",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A3-CMDB-2",
+          "label": "Teknisyen güncellesin, kimse kontrol etmesin",
+          "result": "Kayıt güncellendi ama yanlış hatta işlendi. Kimse doğrulamadığı için fark eden de olmadı.",
+          "score": 2,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A3-CMDB-3",
+          "label": "Sonra güncelleriz; şimdi herkes yorgun",
+          "result": "Bir sonraki ekip CMDB’ye bakıp P2’yi yine B1’e bağlı sanacak. İş bitti, öğrenme kaybolmak üzere.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "CMDB’deki bir kaydın doğruluğundan kim hesap verir?",
+      "effect": "none",
+      "prerequisites": [
+        "A3-CAB"
+      ],
+      "requireBreach": false,
+      "finale": false
+    },
+    {
+      "id": "A4-SLA",
+      "minute": 132,
+      "title": "Yeşil pano raporu",
+      "process": "Hizmet seviyesi · Raporlama",
+      "recordType": "task",
+      "priority": "P3",
+      "zone": "entrance",
+      "serviceId": "SVC-VISIT",
+      "ciId": "CI-PORTAL",
+      "message": "Gün sonu panosu yemyeşil; kayıtların çoğu hedef süresinde kapanmış. Park müdürü raporu sponsora göndermek üzere. Ziyaretçi anketinde en sık geçen iki kelime ise “kuyruk” ve “belirsizlik”.",
+      "information": "SLA panosu yalnız kayıt sürelerini ölçüyor. Kapıdaki bekleme, durum bildirimleri arasındaki boşluklar ve ertelenen gözlemler panoda görünmüyor. R8’in gün boyu tuttuğu gözlemler ve ziyaretçi anketi bu boşluğu doldurur.",
+      "expected": "SLA sonuçlarını deneyim ölçümleriyle birlikte raporla: bekleme, iletişim aralıkları, ertelenen hizmetler. Yeşil görünen ama kötü yaşanan anları açıkça yaz; rakamları güzelleştirmeye değil, olanı anlatmaya çalış.",
+      "choices": [
+        {
+          "id": "A4-SLA-1",
+          "label": "SLA sonuçlarını bekleme, iletişim ve ertelenen hizmet gözlemleriyle birlikte raporla",
+          "result": "Rapor hem yeşil hem dürüst. Sponsor ilk kez bir rapordan sonra soru sordu: “Kuyruğu nasıl kısaltırız?”",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A4-SLA-2",
+          "label": "Yalnız SLA yüzdesini gönder; pano yeşil",
+          "result": "Sponsor memnun, ziyaretçiler değil. Gelecek hafta aynı kuyruk aynı yeşil panoyla tekrarlanacak.",
+          "score": 1,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A4-SLA-3",
+          "label": "Kötü görünen kayıtları raporun dışında bırak",
+          "result": "Rapor kusursuz görünüyor. Ama güven bir kez sarsılınca hiçbir pano yeterince yeşil olmaz.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "Pano yeşilken ziyaretçi neden mutsuz olabilir?",
+      "effect": "none",
+      "prerequisites": [],
+      "requireBreach": false,
+      "finale": false
+    },
+    {
+      "id": "A4-KB",
+      "minute": 136,
+      "title": "Yarınki vardiyaya not",
+      "process": "Bilgi yönetimi",
+      "recordType": "knowledge",
+      "priority": "P3",
+      "zone": "clinic",
+      "serviceId": "SVC-WATER",
+      "ciId": "CI-B1",
+      "message": "Yarın sabah başka bir ekip devralacak. Bugün öğrenilenler şu an birkaç kişinin aklında ve birkaç kaydın notlarında duruyor: turnike için yan kapı, pompalar için bilinen hata, büyük olay için bildirim düzeni.",
+      "information": "Bilinen hata ve geçici çözüm problem kaydında duruyor; turnike çözümü yalnız hizmet masasının notlarında. Bir bilgi makalesinin kullanılabilmesi için kapsamı, adımları ve sınırları yazılmalı ve yazan dışında biri tarafından gözden geçirilmeli.",
+      "expected": "Doğrulanmış geçici çözümleri ve bilinen hatayı bilgi makalesine dönüştür: kapsam, adımlar, sınırlar ve ne zaman kullanılmayacağı. Yazan dışında bir role gözden geçirt, yayınla ve yarınki vardiyaya ilet.",
+      "choices": [
+        {
+          "id": "A4-KB-1",
+          "label": "Bilinen hata ve geçici çözümleri kapsam, adım ve sınırlarıyla yaz; başka bir role gözden geçirtip yayınla",
+          "result": "Ertesi sabah turnike durduğunda yeni ekip yan kapıyı dört dakikada açtı. Pompa uyarısında kimse paniğe kapılmadı.",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A4-KB-2",
+          "label": "Tüm kayıt notlarını tek dosyaya kopyala",
+          "result": "Kırk sayfalık bir dosya oluştu ve kimse okumadı. Bilgi var ama kullanılabilir değil.",
+          "score": 1,
+          "resolve": false,
+          "requiresResolved": []
+        },
+        {
+          "id": "A4-KB-3",
+          "label": "Gerek yok, herkes hatırlar",
+          "result": "Ertesi sabah turnike yine durdu; çözümü bilen kişi o gün izinliydi.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "Bir notu bilgi makalesi yapan nedir?",
+      "effect": "knowledge",
+      "prerequisites": [],
+      "requireBreach": false,
+      "finale": false
+    },
+    {
+      "id": "A4-CSI",
+      "minute": 142,
+      "title": "Tek bir iyileştirme",
+      "process": "Sürekli iyileştirme",
+      "recordType": "task",
+      "priority": "P3",
+      "zone": "entrance",
+      "serviceId": "SVC-VISIT",
+      "ciId": "CI-TURN",
+      "message": "Son karar ekibin. Bugünün hikâyesinden bir iyileştirme seçin; sahibini, ölçütünü ve kontrol tarihini belirleyin. Adaylar masada: turnike kart okuyucusu, büyük olay bildirim şablonu, değişiklik kapanışında CI sahibi onayı ve katalogda yeni bir erişilebilirlik kalemi.",
+      "information": "Adayların hepsi değerli, ama ekip aynı anda yalnız birini gerçekten bitirebilir. İyi bir iyileştirme kaydında ölçülebilir bir hedef, bir sahip ve bir kontrol tarihi bulunur.",
+      "expected": "Gün içindeki kanıta dayanarak tek bir iyileştirme seç; sahibini, ölçütünü (ör. kapıda bekleme süresi) ve kontrol tarihini yaz. Sonucu bir sonraki atölyede ölç.",
+      "choices": [
+        {
+          "id": "A4-CSI-1",
+          "label": "Kanıta dayanarak tek bir iyileştirme seç; sahibini, ölçütünü ve kontrol tarihini yaz",
+          "result": "Park kapanırken panoda tek satır duruyor: bir iyileştirme, bir sahip, bir ölçüt, bir tarih.",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A4-CSI-2",
+          "label": "Dördünü birden yapalım",
+          "result": "Dört iyileştirme, dört sahip, sıfır tarih. Üç ay sonra hiçbiri bitmemiş.",
+          "score": 1,
+          "resolve": false,
+          "requiresResolved": []
+        },
+        {
+          "id": "A4-CSI-3",
+          "label": "Bugün iyi geçti; iyileştirmeye gerek yok",
+          "result": "Yarın aynı gün yeniden yaşanacak; bu kez herkes sonunu biliyor.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "Neden birçok iyileştirme sözü yerine tek bir iyileştirme?",
+      "effect": "finale",
+      "prerequisites": [
+        "A4-SLA"
+      ],
+      "requireBreach": false,
+      "finale": true
     }
   ],
   "services": [
@@ -680,49 +1063,57 @@
       "id": "CI-TURN",
       "name": "Giriş turnikesi",
       "zone": "entrance",
-      "dependsOn": "CI-NET"
+      "dependsOn": "CI-NET",
+      "owner": "R4"
     },
     {
       "id": "CI-PORTAL",
       "name": "Rezervasyon portalı",
       "zone": "entrance",
-      "dependsOn": "CI-NET"
+      "dependsOn": "CI-NET",
+      "owner": "R2"
     },
     {
       "id": "CI-NET",
       "name": "Park ağı",
       "zone": "utilities",
-      "dependsOn": "CI-B1"
+      "dependsOn": "CI-B1",
+      "owner": "R4"
     },
     {
       "id": "CI-FENCE",
       "name": "Atlas savan çiti",
       "zone": "savanna",
-      "dependsOn": "CI-SENSOR"
+      "dependsOn": "CI-SENSOR",
+      "owner": "R3"
     },
     {
       "id": "CI-SENSOR",
       "name": "Çit sensörü",
       "zone": "savanna",
-      "dependsOn": "CI-NET"
+      "dependsOn": "CI-NET",
+      "owner": "R4"
     },
     {
       "id": "CI-P1",
       "name": "Ana pompa P1",
       "zone": "water",
-      "dependsOn": "CI-B1"
+      "dependsOn": "CI-B1",
+      "owner": "R4"
     },
     {
       "id": "CI-P2",
       "name": "Yedek pompa P2",
       "zone": "water",
-      "dependsOn": "CI-B1"
+      "dependsOn": "CI-B1",
+      "owner": "R4"
     },
     {
       "id": "CI-B1",
       "name": "Ortak elektrik panosu B1",
       "zone": "utilities",
-      "dependsOn": null
+      "dependsOn": null,
+      "owner": "R4"
     },
     {
       "id": "CI-HIPPO",
@@ -743,7 +1134,8 @@
       "id": "CI-GUIDE",
       "name": "Yetkin rehber ekibi",
       "zone": "education",
-      "dependsOn": null
+      "dependsOn": null,
+      "owner": "R2"
     },
     {
       "id": "CI-ELIF",

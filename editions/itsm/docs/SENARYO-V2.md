@@ -1,8 +1,8 @@
 # Senaryo v2 · Büyük Açılış Günü
 
-Durum: **taslak, Perde 0–2** (4 Kasım 2026). Paket: `content/itsm-v2.json`, kimlik `itsm-v2`, sürüm `2.0.0-taslak.1`. Plan: [YOL-HARITASI-2026-11.md](YOL-HARITASI-2026-11.md) §3.
+Durum: **150 dakikalık taslak** (4 Kasım 2026). Paket: `content/itsm-v2.json`, kimlik `itsm-v2`, sürüm `2.0.0-taslak.2`. Plan: [YOL-HARITASI-2026-11.md](YOL-HARITASI-2026-11.md) §3.
 
-Perde 3 (Mümtaz'ın sessizliği: problem, CMDB, CAB) ve Perde 4 (gün sonu) henüz yazılmadı. Bu nedenle paket şimdilik 75 dakika sürüyor; tam sürüm 150 dakika olacak.
+**Kullanıcı kararı (4 Kasım 2026):** 150 dakikalık sürüm. 90 dakikalık kısa sürüm şimdilik yapılmayacak.
 
 ## Paketi çalıştırma
 
@@ -16,34 +16,66 @@ SCENARIO_PACK=itsm-v2 DATABASE_PATH=./data/v2.sqlite npm run start:local
 
 ## Akış
 
-Her perde aynı ritimle ilerler: **ders → oyna → değerlendir**. Ders ve değerlendirme metinleri pakette, bölümün `lesson` ve `review` alanlarında durur. Eğitmen bu metinleri kod değiştirmeden senaryo stüdyosunda düzenleyebilir.
+Her perde aynı ritimle ilerler: **ders → oyna → değerlendir**. Ders ve değerlendirme metinleri pakette, bölümün `lesson` ve `review` alanlarında durur; senaryo stüdyosunda kod değiştirmeden düzenlenebilir.
 
-| Perde | Dk | Ders (bölüm başı) | Kartlar | Değerlendirme (sonraki bölümün başında) |
-|---|---|---|---|---|
-| 0 · Açılış | 10 | Tek kural: önce hizmet, sonra kayıt, en son ekran | — | — |
-| 1 · Kapılar açılıyor | 30 | İki kapı: olay ve talep; öncelik = etki × aciliyet | `A1-TURN` turnike, P2 olay (dk 12) · `A1-NERMIN` katalog talebi, P3 (dk 16) · `A1-VIP` sponsorun P1 isteği, P3 talep (dk 22) | Olay/talep ayrımı, yüksek sesin önceliğe etkisi, kuyruğa verilen mesaj |
-| 2 · Atlas nerede? | 35 | Büyük olayın üç ayağı: lider, iletişim ritmi, kontrollü hız | `A2-FENCE` çit alarmı, P1 büyük olay (dk 42) · `A2-ECHG` Korsan'ın "Onaylandı!"sı, acil değişiklik (dk 46) · `A2-CALL` Nermin Hoca telefonda, iletişim görevi (dk 50) | Lider seçimi, bildirim ritmi, yetkili onay, yeniden açma kanıtı |
+| Perde | Dakika | Ders | Kartlar (dakika) |
+|---|---|---|---|
+| 0 · Açılış | 0–10 | Tek kural: önce hizmet, sonra kayıt, en son ekran | — |
+| 1 · Kapılar açılıyor | 10–40 | İki kapı: olay ve talep; öncelik = etki × aciliyet | `A1-TURN` turnike, P2 olay (12) · `A1-NERMIN` katalog talebi (16) · `A1-VIP` sponsor baskısı (22) |
+| 2 · Atlas nerede? | 40–75 | Büyük olayın üç ayağı: lider, iletişim ritmi, kontrollü hız | `A2-FENCE` çit, P1 büyük olay (42) · `A2-ECHG` acil değişiklik (46) · `A2-CALL` paydaş bildirimi (50) |
+| Ara | 75–85 | — (Perde 2 değerlendirmesi aradan önce okunur) | — |
+| 3 · Mümtaz'ın sessizliği | 85–130 | Haritanın sahibi: problem, CMDB ilişkileri, CI sahipliği, normal değişiklik | `A3-PUMP` pompa, olay ve geçici çözüm (87) · `A3-PRB` problem ve etki analizi (93) · `A3-CAB` normal değişiklik ve kurul (103) · `A3-CMDB` CMDB'yi CI sahibi doğrular (115) |
+| 4 · Gün sonu | 130–150 | Sayılar ve hikâye: SLA ile deneyim, bilgi aktarımı, tek iyileştirme | `A4-SLA` yeşil pano raporu (132) · `A4-KB` yarınki vardiyaya bilgi (136) · `A4-CSI` tek iyileştirme, final (142) |
 
-Kurallar:
+Kapanış zincirleri (en iyi sonuç ancak şunlardan sonra kabul edilir):
 
-- `A2-ECHG` ve `A2-CALL`, `A2-FENCE` yayınlanmadan gönderilemez.
-- `A2-FENCE`'in en iyi kapanışı, acil değişiklik ve paydaş bildirimi tamamlanmadan kabul edilmez. Yani büyük olay, değişiklik kaydı ve iletişim olmadan kapanmaz.
-- Her kartta en iyi seçenek kaydı kapatır. Her kartta en az bir zayıf seçenek de var. Bazı zayıf seçenekler hizmeti döndürür ama düşük puan alır (ör. kayıtsız yeniden başlatma). Bu, "ekran yeşil ama öğrenme kayboldu" tartışmasını açar.
+- `A2-FENCE` (büyük olay): önce `A2-ECHG` (yetkili acil değişiklik) ve `A2-CALL` (paydaş bildirimi) tamamlanmalı.
+- `A3-PRB` (problem): önce `A3-CAB` (kalıcı düzeltme) tamamlanmalı.
+- `A3-CAB` (değişiklik): önce `A3-CMDB` (CI sahibinin kaydı doğrulaması) tamamlanmalı.
+- `A3-PUMP` (olay): geçici çözümle kapanır; problemi beklemez. Olay ile problem arasındaki fark bu.
+
+Kartların hepsi kapanıp final kartı (`A4-CSI`) da tamamlanınca motor finali açar. Eğitmen bu noktada Perde 4 değerlendirmesini ve kapanışı okur.
+
+## CMDB ve CI sahipliği
+
+- **Her CI'nın bir sahibi var.** Sahip, `cis[].owner` alanında bir rol olarak tutulur ve tanımlıysa gerçek bir rol olmak zorundadır (`server/scenario-config.js`).
+  - Teknik bakım (R4): turnike, ağ, sensör, pompalar, B1, PA-1.
+  - Saha ve hayvan bakımı (R3): çit, habitat, Elif ve üç hayvan.
+  - Hizmet masası (R2): portal ve rehber ekibi.
+- **Sahiplik arayüzde görünüyor.** Hizmet ve varlıklar ekranındaki CMDB ilişki tablosuna "CI sahibi" sütunu eklendi ([ekran görüntüsü](senaryo-v2-cmdb-sahip.png)). Hayvan kartları sahibi zaten gösteriyordu.
+- **Perde 3'ün dersi sahipliğe bağlı.** Hikâye şöyle:
+  - "Yedek pompa" geçen yıl en yakın panoya bağlanmış ve bu kararı hiçbir CI sahibine soran olmamış.
+  - Etki analizi kurula kimlerin çağrılacağını belirler.
+  - Değişiklik ancak CI sahibi CMDB kaydını doğruladıktan sonra kapanır.
+- **Etki analizi:** `public/cmdb-impact.js` bir CI'dan başlayıp ona bağlı CI'ları, hizmetleri ve sahiplerini bulur. Yalnız pakette kayıtlı ilişkileri izler.
+  - Testler senaryo metninin veriyle tutarlı olduğunu bu fonksiyonla denetler: B1 arızası 15 CI'nın 12'sini ve 5 hizmetin hepsini etkiler; kurulda üç CI sahibi (R2, R3, R4) bulunmalıdır.
+  - Faz 3'teki CMDB etki haritası da bu fonksiyonu kullanacak.
 
 ## v1 ile uyum
 
-- Rol kimlikleri (R1–R8) ve bölge kimlikleri v1 ile aynı. Motor kayıt türü yetkilerini (`server/itsm-authority.js`) ve harita bölgelerini bu kimliklere bağlıyor. Rol metinleri ise v2 için yeniden yazıldı.
-- Olay kimlikleri `A1-*` / `A2-*` biçiminde. Motorun ve istemcinin v1'e özel kuralları (E02, E06, E07 vb.) v2'de bu sayede tetiklenmez. Hayvan modeli ve bilgi yaşam döngüsü bu taslakta kapalı, çünkü ikisi de Perde 3'te gerekecek.
-- Hizmetler, CI'lar ve SLA politikaları v1'den aynen alındı. Niles kurulum manifestiyle (`content/niles-itsm-setup.json`) eşleşme bu sayede bozulmadı.
+- Rol kimlikleri (R1–R8) ve bölge kimlikleri v1 ile aynı. Motor kayıt türü yetkilerini (`server/itsm-authority.js`) ve harita bölgelerini bu kimliklere bağlıyor. Rol metinleri v2 için yeniden yazıldı.
+- Olay kimlikleri `A1-*` … `A4-*` biçiminde, böylece motorun ve istemcinin v1'e özel kuralları (E02, E06, E07 vb.) tetiklenmez.
+- v1'deki pompa laboratuvarı (kredi, baskı saati, teknisyen işleri) v2'de kullanılmıyor. Bu bilinçli bir tercih: yol haritasındaki "üç saat, bilişsel yük" sorununu azaltıyor.
+- Hayvan modeli ve bilgi yaşam döngüsü (`learningModel`) kapalı. Perde 3 ve 4'teki kararları eğitmen, ekibin gerekçesine göre değerlendirir.
+- Hizmetler, CI'lar ve SLA politikaları v1'den alındı; v2 bunlara yalnız CI sahiplerini ekliyor. Niles'taki 15 test CI'sıyla eşleşme bu sayede korunuyor.
+
+## Bilinen eksikler
+
+- Katılımcı ekranındaki "canlı sahne" karakter repliği v1 olaylarına bağlı. v2 kartlarında Mümtaz ve genel bir replik görünüyor. Bu iş Faz 3'teki "vay" katmanıyla ele alınacak.
+- CMDB etki haritası, savaş odası modu ve gün sonu belgeseli henüz yok (Faz 3).
+- İnsanlarla prova yapılmadı.
+- Katılımcı ekranında v2 kartlarının tamamı elle gözden geçirilmedi.
 
 ## Doğrulama (4 Kasım 2026)
 
-- `test/scenario-v2.test.js` (8 test) şunları doğruluyor:
-  - Paket geçerli.
-  - v1 kancalarıyla çakışma yok.
-  - Süreç kapsamı tam.
-  - Ders ve değerlendirmeler sırayla geliyor.
+- `test/scenario-v2.test.js` (10 test) şunları doğruluyor:
+  - Paket geçerli ve 150 dakika.
+  - Her perdede süreç kapsamı tam.
+  - Kapanış zincirleri doğru.
+  - CI sahipliği ve etki analizi senaryo metniyle tutarlı.
+  - Ders → oyna → değerlendir sırası doğru.
   - Ders, değerlendirme ve anons metinleri gizli metinlerden beş ardışık sözcüğü tekrarlamıyor.
-  - Perde 2 motorda uçtan uca oynanabiliyor.
-- Yerel sunucu `SCENARIO_PACK=itsm-v2` ile açıldı. Eğitmen konsolu açılış bölümlerini ve "Tek kural" dersini sırayla anlattı ([ekran görüntüsü](senaryo-v2-ders.png)).
-- İnsanlarla prova: **yapılmadı**. Katılımcı ekranında v2 kartlarının görünümü elle gözden geçirilmedi.
+  - **Bütün gün motorda uçtan uca oynanıyor:** 13 kart en iyi sonuçla kapanıyor, final açılıyor, puan 65/65 ve eğitmen kapanış bölümlerine geçiyor.
+- Yerel sunucu `SCENARIO_PACK=itsm-v2` ile açıldı:
+  - Eğitmen konsolu açılışı ve "Tek kural" dersini anlattı ([ekran görüntüsü](senaryo-v2-ders.png)).
+  - CMDB tablosu CI sahiplerini gösterdi.

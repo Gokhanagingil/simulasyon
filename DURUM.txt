@@ -45,23 +45,28 @@ DOĞRULAMA
 - Eski pilot dosyaları için hash koruma testi, server/app.js ve server/handler.js değişikliği nedeniyle bilinçli olarak güncellendi.
 
 İKİNCİ OTURUMDA TAMAMLANAN
-- Senaryo v2 "Büyük Açılış Günü", Perde 0–2: editions/itsm/content/itsm-v2.json (id itsm-v2, 2.0.0-taslak.1, 75 dk, 6 kart).
-  - Perde 1: turnike olayı, katalog talebi, sponsor önceliği.
-  - Perde 2: çit büyük olayı, Korsan acil değişikliği, Nermin Hoca iletişim görevi.
+- 4 Kasım 2026, kullanıcı kararı: senaryo v2 150 dakika olacak. Kullanıcı CI sahipliğinin vurgulanmasını istedi.
+- Senaryo v2 "Büyük Açılış Günü": editions/itsm/content/itsm-v2.json (id itsm-v2, 2.0.0-taslak.2).
+  - Süre 150 dk: Perde 0 (10) · Perde 1 (30) · Perde 2 (35) · Ara (10) · Perde 3 (45) · Perde 4 (20). 13 kart.
   - Belge: editions/itsm/docs/SENARYO-V2.md
 - Perde dersleri: bölümlere isteğe bağlı lesson/review alanları eklendi.
   - Doğrulama: server/scenario-config.js
   - Akış betiği (ders → oyna → değerlendir): server/facilitator.js
+- CI sahipliği:
+  - v2'deki her CI'ya sahip rolü atandı; tanımlı sahip gerçek bir rol olmak zorunda.
+  - Etki analizi: public/cmdb-impact.js
+  - public/itsm.js'teki CMDB tablosuna "CI sahibi" sütunu eklendi; koruma hash'i tarih notuyla güncellendi.
+  - Perde 3 kapanış zinciri: CMDB doğrulaması → değişiklik → problem.
 - Paket seçimi: SCENARIO_PACK=itsm-v1|itsm-v2 (server/content.js loadPack, server/index.js). Varsayılan v1.
 - Doğrulama:
-  - npm test: 262 test; 261 geçti, 1 atlandı, 0 başarısız. Ön koşul: önceden kurulu Playwright, git'e girmeyen node_modules klasörüne bağlanmalı (ln -s /opt/node-tools/node_modules/playwright editions/itsm/node_modules/playwright). Bağlantı olmazsa ux-visual "modül bulunamadı" hatasıyla düşer (ortam sorunu).
-  - Yeni testler: test/scenario-v2.test.js (8 test).
+  - npm test: 264 test; 263 geçti, 1 atlandı, 0 başarısız. Yeni testler: test/scenario-v2.test.js (10 test), bütün günün uçtan uca oynanması dahil.
+  - Ön koşul: önceden kurulu Playwright, git'e girmeyen node_modules klasörüne bağlanmalı (ln -s /opt/node-tools/node_modules/playwright editions/itsm/node_modules/playwright). Bağlantı olmazsa ux-visual "modül bulunamadı" hatasıyla düşer (ortam sorunu).
   - npm run check: geçti.
-  - Yerel sunucu SCENARIO_PACK=itsm-v2 ile açıldı; eğitmen konsolu "Tek kural" dersini anlattı (docs/senaryo-v2-ders.png).
+  - Yerel sunucu v2 ile açıldı; eğitmen dersi anlattı ve CMDB tablosu sahipleri gösterdi (docs/senaryo-v2-ders.png, docs/senaryo-v2-cmdb-sahip.png).
   - İnsan provası: YAPILMADI.
 
 AÇIK İŞLER
-1. Senaryo v2: Perde 0–2 yazıldı. Perde 3 (problem, CMDB etki analizi, CAB; hayvan modeli v2'ye uyarlanmalı) ve Perde 4 (gün sonu) yazılacak. Süre tercihi (150 / 90 dk) hâlâ açık.
+1. Senaryo v2: 150 dk taslak tamam. Kullanıcı kararı bekleniyor: Elif ve rehber ekibi CI olarak kalsın mı (öneri: CI değil, CI sahibi/sorumlusu)? Bunun dışında insan provası gerekiyor.
 2. "Vay" katmanı: savaş odası modu, CMDB etki haritası, gün sonu belgeseli.
 3. Gerçek ses ve canlı yapay zekâ. Kullanıcı kararı gerekiyor:
    - TTS sağlayıcısı ve bütçe.
@@ -70,7 +75,7 @@ AÇIK İŞLER
 5. Yayın ortamı kararı (ör. kendi Cloudflare hesabı) ve PR #4 merge kararı.
 
 SIRADAKİ UYGULANABİLİR ADIM
-Senaryo v2 Perde 3'ü (Mümtaz'ın sessizliği: problem kaydı, CMDB etki analizi, normal değişiklik ve CAB, saha doğrulaması) A3-* kimlikleriyle yazmak. Hayvan ve CMDB kanıt kurallarını v1'e özel E05/E06/E07 kancalarından pakete taşınabilir hâle getirmek. Ardından Perde 4 ve 90 dakikalık kısa sürüm.
+Faz 3 "vay" katmanının ilk parçası: public/cmdb-impact.js'i kullanan CMDB etki haritası. Bir CI'ya tıklanınca bağlı CI'lar, hizmetler ve CI sahipleri kırmızıya döner. Ardından savaş odası modu (A2-FENCE) ve v2 kartları için canlı sahne replikleri.
 
 KULLANIM / ÜCRET
 - Ücretli API çağrısı yapılmadı. Plan limiti bu oturumda işi kesmedi.

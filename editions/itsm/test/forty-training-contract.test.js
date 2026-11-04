@@ -69,6 +69,7 @@ test('12-minute dependency closure does not require the separate 42-minute runti
 });
 
 // 4 Kasım 2026: server/app.js ve server/handler.js yapay zekâ eğitmeni uçları için bilinçli olarak güncellendi.
+// 4 Kasım 2026 (ikinci oturum): public/itsm.js CMDB ilişki tablosuna "CI sahibi" sütunu eklemek için bilinçli olarak güncellendi.
 test('legacy pilot GRC entrypoints and account runtime retain their prior source hashes',()=>{
  const protectedFiles={
   'content/itsm-v1.json':'8b2b100aef105f26f25506c2fccbcc7b7f61f6fbdfc5d27b658135e45e6a4c04',
@@ -76,7 +77,7 @@ test('legacy pilot GRC entrypoints and account runtime retain their prior source
   'content/niles-itsm-setup.json':'fdf35f25af04eaf640fccd5fcd1de26a65062b4ca62f909eb7fbce8818891e7b',
   'public/index.html':'82325de9a7ab080436efd1278f7009e87cd61aac0dbd6232e1c37dc10e03f827',
   'public/app.js':'e0fa6d55ddff2e63ff4c5aa969eedde434f32e139e137d3af93549e2d630f25c',
-  'public/itsm.js':'464f5479db80c03c326e6602c5f8c45253e5891ef977081b896913a257922cee',
+  'public/itsm.js':'845d93d31f8c39bada75fe5590bdc4035fb86687ae7961573073233cf03c4555',
   'server/app.js':'5b968854423d080abb5d35d045cc8e223919c0abfd4e7420cc067cf7202cfc05',
   'server/demo.js':'000574d380794b3a810fd3b2a480c2a028da67f08b996efaf4e9b5c4d59ccf2a',
   'server/handler.js':'65c7331ad57453a555b40d8f674cabe2aba5d55fdb6151aed66eb3ef6b470289'
