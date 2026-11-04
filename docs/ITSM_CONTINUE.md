@@ -1,5 +1,7 @@
 # Mavi Vadi ITSM — current continuation checkpoint
 
+> **4 Kasım 2026:** Güncel devam noktası depo kökündeki `DURUM.txt` ve `editions/itsm/docs/YOL-HARITASI-2026-11.md` dosyalarıdır. Aşağıdaki kayıt tarihseldir.
+
 Updated: 7 October 2026, 20:40 UTC.
 
 ## Latest delivery and active scope

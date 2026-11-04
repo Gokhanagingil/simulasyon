@@ -1,0 +1,52 @@
+# Yapay zekâ eğitmen (Defne)
+
+Simülasyonu anlatan, görev veren ve soruları yanıtlayan eğitmen katmanı. Simülasyon motoru tek durum kaynağıdır. Eğitmen bu durumu okur ama kayıt açmaz, onay vermez ve puan değiştirmez.
+
+## Kullanım
+
+1. Eğitmen ana uygulamada giriş yapar, ardından salon bilgisayarında `/facilitator.html` sayfasını açar. Birden fazla atölye varsa üst menüden seçer ya da `?w=<atölye-id>` ekler.
+2. **Bu cihaz salonun sesi** seçili olmalı. Ardından **Sesi etkinleştir** düğmesine basılır; tarayıcılar ilk sesi ancak bir tıklamayla açar. En iyi Türkçe ses Edge'de (ör. "Microsoft Emel Online (Natural)") ya da Chrome'da elde edilir.
+3. **Anlat** düğmesi sıradaki hazır bölümü seslendirir. Akış betiğindeki herhangi bir hazır parça da elle seçilebilir. **Otomatik akış** açıksa yapay zekâ hazır bölümleri sırayla anlatır ve yeni bir olay yayınlandığında anonsu kendisi yapar.
+4. Diğer kontroller:
+   - **Tekrar:** son anlatımı yeniden okur.
+   - **Atla:** sıradaki bölümü atlar.
+   - **Ben devralıyorum:** yapay zekâ susar; katılımcı soruları "eğitmene iletildi" yanıtıyla insan eğitmene gider.
+   - **Yapay zekâya geri ver:** akışı yapay zekâya geri verir.
+   - **Sustur:** altyazıyı ve sesi kapatır.
+   - **Seslendir:** eğitmenin yazdığı kısa notu seçilen tonla okutur.
+5. Katılımcılar aynı sayfayı kendi cihazlarında açtığında yalnız altyazıyı görür ve soru sorabilir. Yanıt salonda sesli okunur, eğitmen ise soruyu ve yanıtı günlükte görür.
+
+## Yapılandırma
+
+| Değişken | Anlamı | Varsayılan |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Tanımlıysa sorular Claude ile yanıtlanır. | Tanımsız: çevrimdışı ITIL bilgi tabanı |
+| `FACILITATOR_MODEL` | Claude model kimliği | `claude-opus-5-5` |
+| `FACILITATOR_MAX_CALLS` | Atölye başına model çağrısı tavanı; aşılınca çevrimdışı yanıtlayıcı devreye girer | `150` |
+| `FACILITATOR_NAME` | Eğitmenin adı | `Defne` |
+
+Yerelde bu değişkenler ortamdan okunur (`server/index.js`). Cloudflare Worker'da ise Worker değişkeni ya da secret olarak tanımlanır (`app/api/[...path]/route.ts`). Anahtarlar Git'e eklenmez.
+
+Model çağrısının ayarları:
+
+- Düşük düşünme düzeyi (`effort: low`), kısa sesli yanıt için.
+- Önbelleğe alınan sabit sistem talimatı.
+- Reddedilme durumunda sunucu tarafında yedek modele geçiş (`fallbacks: "default"`).
+- 20 saniyelik zaman aşımı.
+
+Hata, ret ya da tavan aşımında sistem çevrimdışı yanıtlayıcıya geçer ve bunu günlükte "yedek" olarak işaretler.
+
+## Sınırlar ve korumalar
+
+- Modele yalnız rolü olmayan bir katılımcının görebildiği bilgi gider: saat, bölüm, rollerin ortak hedefleri ve yayınlanmış olayların herkese açık metni. Rol zarfları, uzman bilgisi, beklenen çözüm ve seçenek sonuçları hiç gönderilmez.
+- Yanıt bu gizli metinlerden ardışık beş sözcüğü aynen içeriyorsa, katılımcıya güvenli bir yanıt verilir ve olay eğitmen günlüğünde işaretlenir.
+- Karar ya da onay isteyen sorular kibarca geri çevrilir ("kararı kim verir, hangi kanıt gerekir?"). Eğitmen kararı gerektiren konular insana aktarılır.
+- Katılımcı başına 4 saniyede bir soru sorulabilir; soru en fazla 500 karakter olabilir.
+
+## Bilinen eksikler (4 Kasım 2026)
+
+- Gerçek bir Claude anahtarıyla çağrı yapılmadı; adaptör taklit istemciyle (mock) test edildi.
+- Ses şu an tarayıcının konuşma sentezi. İnsansı tonlama için ücretli bir TTS sağlayıcısı kararı bekleniyor (bkz. [yol haritası](YOL-HARITASI-2026-11.md)).
+- Mikrofonla sesli soru yok.
+- Ana uygulamadan konsola bağlantı henüz yok; adres doğrudan yazılarak açılıyor.
+- Yapay zekâ olay yayınlamayı önermiyor ("yönetmen modu" Faz 4'te).

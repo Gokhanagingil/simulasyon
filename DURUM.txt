@@ -1,0 +1,61 @@
+MAVİ VADİ · DEVAM KAYDI
+Güncelleme: 4 Kasım 2026, Europe/Istanbul · Claude Code (bulut oturumu)
+
+KORUNAN KARARLAR
+- 4 Kasım 2026, kullanıcı: 6 Kasım tarihi esnetilebilir. Hedef: ITIL süreçlerinin (olay, talep, büyük olay, değişiklik, CMDB) işletildiği, öğretici, "vay" anları olan eğlenceli simülasyon.
+- 4 Kasım 2026, kullanıcı: Simülasyonu insansı ses tonuyla konuşan bir yapay zekâ yönetir; yanında müdahale edebilen bir insan eğitmen bulunur.
+- 4 Kasım 2026, kullanıcı: Senaryolar gerekirse baştan yazılabilir. niles-grc.com için yetki verildi; kullanıcı hesabı ayrıca iletilecek.
+- Önceki kararlar: GRC ve ITSM ayrı sürümler. Main'e merge yetkisi verilmedi (PR #4 taslak).
+
+KAYNAK VE ORTAM
+- Depo: Gokhanagingil/simulasyon. Dal: claude/vigilant-lamport-uvbini (PR #4 başı 7ede7bd üzerine kuruldu).
+- main: d9193d0 (7 Ekim). PR #4: açık, 15 commit.
+- Çalışan URL: Bu oturumda yayın yapılmadı. Eski ChatGPT Site'ın hangi commit'i çalıştırdığı doğrulanamadı.
+- Niles: Bulut ortamı ağ politikası niles-grc.com'u engelliyor (proxy 403). DOĞRULANAMADI.
+
+BU OTURUMDA TAMAMLANAN
+- Yapay zekâ eğitmen çekirdeği:
+  - Kod: editions/itsm/server/facilitator*.js
+  - Konsol: editions/itsm/public/facilitator.html ve facilitator-console.js / -voice.js / .css
+  - Tablo: facilitator_state (göç 0004)
+- Kullanım: editions/itsm/docs/AI-EGITMEN.md
+- Plan ve senaryo değerlendirmesi: editions/itsm/docs/YOL-HARITASI-2026-11.md
+- Zip'teki tek kopya 42 dakikalık prova HTML'i arşive alındı: editions/itsm/delivery/archive/2026-10-24/
+- @anthropic-ai/sdk 1.3.0 bağımlılığı eklendi. 1.4.0, depodaki 7 günlük olgunluk politikasına takıldı.
+
+DOĞRULAMA
+- npm test (editions/itsm): 254 test; 253 geçti, 1 atlandı (önceden var olan, isteğe bağlı tarayıcı testi), 0 başarısız. Yeni testler: test/facilitator*.test.js (14 test).
+- npm run check: geçti.
+- Playwright ile yerel sunucuda gerçek akış: GEÇTİ.
+  - Eğitmen karşılamayı anlattı.
+  - E03 yayınlandı ve acil tonda anons edildi.
+  - Mobil katılımcı soru sordu ve yanıt aldı.
+  - "Onayla" isteği geri çevrildi.
+  - İnsan devralma çalıştı.
+  - Ekran görüntüleri: editions/itsm/docs/ai-egitmen-*.png
+- Gerçek Claude API çağrısı: ÇALIŞTIRILMADI (anahtar yok). Adaptör taklit istemciyle test edildi.
+- Gerçek cihazda Türkçe ses: DENENMEDİ. Headless tarayıcıda Türkçe ses yok.
+- TypeScript ve production build: ÇALIŞTIRILMADI (node_modules kurulmadı). CI'da çalışacak.
+- Bu ortamın Node sürümü 22; proje 24 istiyor. Testler 22'de geçti.
+- İnsan provası: YAPILMADI.
+- Eski pilot dosyaları için hash koruma testi, server/app.js ve server/handler.js değişikliği nedeniyle bilinçli olarak güncellendi.
+
+AÇIK İŞLER
+1. Senaryo v2 "Büyük Açılış Günü": plan belgesindeki 5 perdelik kurgu JSON paket olarak yazılacak ve motora uyarlanacak. Kullanıcı girdisi gerekmiyor; süre tercihi (150 / 90 dk) netleşirse daha iyi.
+2. "Vay" katmanı: savaş odası modu, CMDB etki haritası, gün sonu belgeseli.
+3. Gerçek ses ve canlı yapay zekâ. Kullanıcı kararı gerekiyor:
+   - TTS sağlayıcısı ve bütçe.
+   - ANTHROPIC_API_KEY ortam değişkeni ve aylık tavan.
+4. Niles. Kullanıcı girdisi gerekiyor:
+   - Ortam ağ ayarlarında niles-grc.com izinli alan olarak eklenmeli.
+   - NILES_USERNAME / NILES_PASSWORD ortam değişkeni olarak tanımlanmalı (sohbete yazılmamalı).
+5. Yayın ortamı kararı (ör. kendi Cloudflare hesabı) ve PR #4 merge kararı.
+
+SIRADAKİ UYGULANABİLİR ADIM
+Senaryo v2'nin Perde 1 ve Perde 2'sini (talep/olay ayrımı ve büyük olay savaş odası) content/ altında yeni paket olarak yazmak. Ardından eğitmen akış betiğine perde dersleri eklemek.
+
+KULLANIM / ÜCRET
+- Ücretli API çağrısı yapılmadı. Plan limiti bu oturumda işi kesmedi.
+
+YENİ OTURUMA İLK MESAJ
+DURUM.txt ve editions/itsm/docs/YOL-HARITASI-2026-11.md dosyalarını oku. claude/vigilant-lamport-uvbini dalında devam et. Sıradaki uygulanabilir adımı tamamla.

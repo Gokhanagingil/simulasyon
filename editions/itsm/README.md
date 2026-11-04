@@ -1,5 +1,7 @@
 # Mavi Vadi · ITSM Operasyon Günü
 
+**Yapay zekâ eğitmen (4 Kasım 2026):** `/facilitator.html` salon konsolu. Akışı sesli anlatır, soruları yanıtlar, insan eğitmen her an devralabilir. [Kullanım ve sınırlar](docs/AI-EGITMEN.md) · [Yol haritası ve senaryo değerlendirmesi](docs/YOL-HARITASI-2026-11.md).
+
 Sesli rehber güncellemesi: kısa başlangıç kurgusu, beş kural ve seçili rolün ortak görev anlatımı aynı sürümlü eğitim kaynağından gelir. İsteğe bağlı yerel Türkçe cihaz sesi vardır; metin her zaman kullanılabilir. Bu deterministik rehber canlı AI değildir ve mikrofon kullanmaz. [Kullanım ve sınırlar](docs/NARRATOR-INTEGRATION-TR.md).
 
 24 Ekim 2026: **Kırk Kişilik Söz**, önceki pilotun hesap, veritabanı ve çalışma akışını değiştirmeyen ayrı tek cihazlık eğitim bölümüdür. `/forty-visitors.html` veya `delivery/forty/Mavi_Vadi_Kirk_Kisilik_Soz.html` ile açılır. [Kullanım ve sınırlar](docs/FORTY-VISITORS-TR.md); [bu PR kaynağının doğrulaması](docs/FORTY-GITHUB-VALIDATION.md).
