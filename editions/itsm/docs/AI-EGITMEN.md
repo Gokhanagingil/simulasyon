@@ -16,6 +16,18 @@ Simülasyonu anlatan, görev veren ve soruları yanıtlayan eğitmen katmanı. S
    - **Seslendir:** eğitmenin yazdığı kısa notu seçilen tonla okutur.
 5. Katılımcılar aynı sayfayı kendi cihazlarında açtığında yalnız altyazıyı görür ve soru sorabilir. Yanıt salonda sesli okunur, eğitmen ise soruyu ve yanıtı günlükte görür.
 
+## Perde dersleri ve değerlendirmeler
+
+Senaryo paketindeki bir bölüm `lesson` ve `review` alanları taşıyabilir. Her biri `{ "title", "text", "mood" }` biçimindedir; `mood` isteğe bağlıdır ve sıcak, oyunbaz, acil, ciddi, dikkat ya da sakin olabilir.
+
+- Akış betiği bu alanlardan otomatik bölüm üretir: **ders → oyna → değerlendir**.
+- İlk bölümün dersi açılışın sonunda okunur.
+- Diğer bölümlerin dersi, bölüm anonsunun hemen ardından gelir.
+- Bir bölümün değerlendirmesi, sonraki bölüm başladığında anonstan önce okunur. Son bölümün değerlendirmesi kapanıştan önce gelir.
+- Bu alanları taşımayan paketlerde (ör. `itsm-v1`) akış değişmez.
+
+Ders metinleri herkese açıktır. Bu yüzden doğru seçeneği söylemez, yalnız kavramı anlatır. `test/scenario-v2.test.js`, metinlerin rol zarflarından, beklenen çözümlerden ve seçenek sonuçlarından beş ardışık sözcüğü tekrarlamadığını denetler. Örnek paket: [SENARYO-V2.md](SENARYO-V2.md).
+
 ## Yapılandırma
 
 | Değişken | Anlamı | Varsayılan |
@@ -24,6 +36,7 @@ Simülasyonu anlatan, görev veren ve soruları yanıtlayan eğitmen katmanı. S
 | `FACILITATOR_MODEL` | Claude model kimliği | `claude-opus-5-5` |
 | `FACILITATOR_MAX_CALLS` | Atölye başına model çağrısı tavanı; aşılınca çevrimdışı yanıtlayıcı devreye girer | `150` |
 | `FACILITATOR_NAME` | Eğitmenin adı | `Defne` |
+| `SCENARIO_PACK` | Yerel sunucunun senaryo paketi (`itsm-v1` veya `itsm-v2`) | `itsm-v1` |
 
 Yerelde bu değişkenler ortamdan okunur (`server/index.js`). Cloudflare Worker'da ise Worker değişkeni ya da secret olarak tanımlanır (`app/api/[...path]/route.ts`). Anahtarlar Git'e eklenmez.
 

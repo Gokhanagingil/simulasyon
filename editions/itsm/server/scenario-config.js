@@ -1,6 +1,8 @@
 const fail = (status, message) => { const error = new Error(message); error.status = status; throw error; };
 export const isITSM = scenario => scenario.engine === 'itsm' || scenario.id === 'itsm-v1';
 export const durationSeconds = scenario => scenario.phases.reduce((n, p) => n + p.minutes * 60, 0);
+// Eğitmen ses tonları; server/facilitator.js MOODS ile aynı anahtarlar.
+export const lessonMoods = ['warm', 'playful', 'urgent', 'serious', 'alert', 'calm'];
 export const effects = ['none', 'queue', 'fence', 'water', 'power', 'change', 'alerts', 'request', 'supplier', 'knowledge', 'finale'];
 const string = (value, name, max = 2000, empty = false) => {
   if (typeof value !== 'string' || (!empty && !value.trim()) || value.length > max) fail(400, `${name}: metni kontrol edin (en fazla ${max} karakter).`);
@@ -25,7 +27,17 @@ export function validateScenario(input) {
   const events = unique(pack.events, 'Olaylar', 100); unique(pack.slaPolicies, 'SLA politikaları', 10);
   for (const role of pack.roles) for (const field of ['name','shortName','goal','responsibility','partners','briefing','authority','steps','output']) string(role[field] || '', `Rol ${role.id} / ${field}`, 4000, true);
   for (const guide of pack.guides) for (const field of ['title','category','content']) string(guide[field], `Rehber ${guide.id} / ${field}`, 4000);
-  for (const phase of pack.phases) { string(phase.name, 'Bölüm adı', 120); if (!Number.isInteger(phase.minutes) || phase.minutes < 1 || phase.minutes > 480) fail(400, 'Bölüm süresi 1–480 dakika olmalı.'); }
+  for (const phase of pack.phases) {
+    string(phase.name, 'Bölüm adı', 120); if (!Number.isInteger(phase.minutes) || phase.minutes < 1 || phase.minutes > 480) fail(400, 'Bölüm süresi 1–480 dakika olmalı.');
+    // Perde dersi (bölüm başında) ve değerlendirmesi (bölüm sonunda) isteğe bağlıdır; yapay zekâ eğitmeni bunları sesli anlatır.
+    for (const key of ['lesson', 'review']) {
+      const talk = phase[key];
+      if (talk === undefined) continue;
+      if (!talk || typeof talk !== 'object' || Array.isArray(talk)) fail(400, `${phase.id}: ${key} alanı başlık ve metin içermeli.`);
+      string(talk.title, `${phase.id} / ${key} başlığı`, 120); string(talk.text, `${phase.id} / ${key} metni`, 1500);
+      if (talk.mood !== undefined && !lessonMoods.includes(talk.mood)) fail(400, `${phase.id}: ${key} için desteklenen bir ses tonu seçin.`);
+    }
+  }
   if (durationSeconds(pack) > 86400) fail(400, 'Toplam eğitim süresi 24 saati aşamaz.');
   for (const zone of pack.zones) { string(zone.name, 'Bölge adı', 120); if (!roles.has(zone.owner)) fail(400, `${zone.id}: bölge sahibi bulunamadı.`); }
   for (const service of pack.services) {

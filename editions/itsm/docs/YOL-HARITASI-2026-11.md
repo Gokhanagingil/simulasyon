@@ -26,7 +26,7 @@ Kabul ölçütleri:
 | PR #4 | Hâlâ açık. 15 commit, yaklaşık 40 bin satır. Baş commit `7ede7bd` (24 Ekim). |
 | Testler | PR #4 başında 237 testin 236'sı geçti. Kalan biri Playwright modülünün bulunamamasından kaynaklanan ortam sorunuydu; düzeltilince hepsi geçti. |
 | 42 dakikalık aday | Hiçbir commit'te yoktu, yalnız devir paketinde duruyordu. `delivery/archive/2026-10-24/` altına olduğu gibi alındı. |
-| Niles | Bu bulut ortamının ağ politikası `niles-grc.com` adresini engelliyor (proxy 403). Bağlantı kurulamadı. |
+| Niles | İlk turda ağ politikası `niles-grc.com` adresini engelliyordu (proxy 403). **Güncelleme (4 Kasım, ikinci oturum):** adres erişilebilir ve ortam değişkenlerindeki hesapla `POST /api/auth/login` 200 döndü. Hesap `admin` rolünde ve aktif, ITSM ve GRC alanlarına erişimi var. Kiracı kimliği, sitenin `runtime-config.js` dosyasındaki bilgi modülü izin listesindeki kiracıyla aynı değil. Varsayılan Python istemci kimliği Cloudflare tarafından engelleniyor (1010); standart bir User-Agent ile geçiyor. Kayıt okuma ve yazma henüz denenmedi. |
 | Canlı yapay zekâ | Bugüne kadar yoktu; yalnızca cihazın kendi sesiyle (TTS) okunan sabit metin vardı. Bu turda sağlayıcıdan bağımsız bir çekirdek eklendi (bkz. 4). Gerçek API anahtarıyla henüz denenmedi. |
 
 Aynı depoda birbirinden kopuk üç bölüm var:
@@ -89,7 +89,7 @@ Ayrıntılı kullanım için bkz. [AI-EGITMEN.md](AI-EGITMEN.md).
 
 | Faz | İçerik | Bitti sayılması için |
 |---|---|---|
-| 2 | Senaryo v2'nin yazılması ve motora uyarlanması | Beş perde JSON'da hazır; her süreç bir katılımcı kararıyla işliyor; testler yeşil. |
+| 2 | Senaryo v2'nin yazılması ve motora uyarlanması | Beş perde JSON'da hazır; her süreç bir katılımcı kararıyla işliyor; testler yeşil. **Durum (4 Kasım):** Perde 0–2 ve perde dersleri hazır, bkz. [SENARYO-V2.md](SENARYO-V2.md). Perde 3–4 bekliyor. |
 | 3 | "Vay" katmanı: savaş odası modu, CMDB etki haritası, gün sonu belgeseli | Üçü tarayıcıda ekran görüntüsüyle kanıtlanmış. |
 | 4 | Gerçek insansı ses (TTS sağlayıcısı) ve sesli soru (mikrofon). Yönetmen modu: yapay zekâ olay yayınlamayı önerir, eğitmen tek dokunuşla onaylar. Takılan role ipucu verir. | Seçilen sesle üç örnek metnin dinleme testi; 2 saniyenin altında yanıt gecikmesi. |
 | 5 | Niles entegrasyonu: Mavi Vadi tenant'ı, katalog, CI'lar, SLA politikaları, rol başına test kullanıcıları. Simülasyon Niles kaydının durumunu ve SLA ihlalini okur; Defne bunu anlatır. | Niles'ta açılan gerçek bir kaydın SLA ihlali simülasyon ekranında ve anlatımda görünüyor. |
@@ -101,5 +101,5 @@ Ayrıntılı kullanım için bkz. [AI-EGITMEN.md](AI-EGITMEN.md).
 2. **Claude API anahtarı ve aylık tavan.** Claude Pro aboneliği uygulama içi API çağrılarını karşılamaz. Kaba tahmin (doğrulanmadı): soru başına birkaç kuruş; 200 soruluk bir atölye birkaç dolar. Daha hızlı yanıt için Haiku sınıfı bir model de seçilebilir; bu tercih sizin.
 3. **Yayın ortamı.** Mevcut yayın ChatGPT Sites üzerinde ve Claude oraya erişemiyor. Kod zaten Cloudflare Worker ve D1 için yazılmış; kendi Cloudflare hesabınız en kısa yol.
 4. **Senaryo süresi:** 150 dakika mı, 90 dakika mı, yoksa ikisi birden mi?
-5. **Niles erişimi.** Bulut ortamının ağ ayarlarında `niles-grc.com` izinli alan olarak eklenmeli. Kullanıcı bilgisi sohbete yazılmamalı; ortam değişkeni (`NILES_USERNAME`, `NILES_PASSWORD`) olarak tanımlanmalı.
+5. **Niles erişimi.** ~~Ağ izni ve ortam değişkenleri~~ tamamlandı; giriş doğrulandı (4 Kasım). Hesabın kiracısının Mavi Vadi eğitim alanı olup olmadığını sizin teyit etmeniz gerekiyor.
 6. **PR #4.** Taslak durumda ve main'e merge yetkisi verilmedi. Bu dal PR #4'ün üzerine kuruldu. Merge kararı sizde.

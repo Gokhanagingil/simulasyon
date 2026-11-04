@@ -63,15 +63,22 @@ export function buildRunOfShow(scenario, persona = {}, events = scenario.events)
     { id: 'S-FIRST', kind: 'intro', title: 'İlk görev', when: { type: 'always' }, mood: 'warm',
       text: 'İlk göreviniz şu: rol kartınızı açın, hedefinizi ve kimden bilgi alacağınızı okuyun. Takıldığınız an bana sorun; kararı siz verirsiniz, ben yol gösteririm.' },
   ];
+  // Perde ritmi: ders → oyna → değerlendir. Bir bölümün değerlendirmesi sonraki bölüm başladığında (son bölümde kapanışta),
+  // yeni bölümün anonsundan ve dersinden önce okunur.
+  const talk = (phase, key, kind, when, fallbackMood) => phase[key] && segments.push({ id: `S-${key.toUpperCase()}-${phase.id}`, kind, title: phase[key].title, when, mood: phase[key].mood || fallbackMood, text: phase[key].text });
   phases.forEach((phase, index) => {
-    if (index === 0) return;
-    segments.push({ id: `S-PHASE-${phase.id}`, kind: 'phase', title: phase.name, when: { type: 'phase', phase: phase.id }, mood: 'alert',
+    if (index === 0) { talk(phase, 'lesson', 'lesson', { type: 'always' }, 'warm'); return; }
+    const when = { type: 'phase', phase: phase.id };
+    talk(phases[index - 1], 'review', 'review', when, 'calm');
+    segments.push({ id: `S-PHASE-${phase.id}`, kind: 'phase', title: phase.name, when, mood: 'alert',
       text: `Yeni bölüm: ${phase.name}. ${phase.description || ''}`.trim() });
+    talk(phase, 'lesson', 'lesson', when, 'serious');
   });
   for (const event of events) {
     const spoken = announceEvent(scenario, event);
     segments.push({ id: `S-EVENT-${event.id}`, kind: 'event', title: event.title, when: { type: 'event', event: event.id }, mood: spoken.mood, pace: spoken.pace, text: spoken.text });
   }
+  if (phases.length) talk(phases.at(-1), 'review', 'review', { type: 'closing' }, 'calm');
   segments.push({ id: 'S-CLOSING', kind: 'closing', title: 'Kapanış', when: { type: 'closing' }, mood: 'calm',
     text: 'Ve park kapılarını kapatıyoruz. Şimdi gün sonu hikâyemize bakalım: hangi karar hizmeti gerçekten kurtardı, hangisi sadece ekranı yeşile boyadı? Pazartesi işinizde deneyeceğiniz tek bir şeyi düşünün.' });
   return segments.map((s, order) => ({ pace: 'normal', ...s, order }));

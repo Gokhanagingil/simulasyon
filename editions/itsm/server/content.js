@@ -30,3 +30,11 @@ export function loadScenario(
 }
 
 export { publicRole, elapsedSeconds, currentPhase } from './domain.js';
+
+// Yerel sunucuda paket seçimi (SCENARIO_PACK). Yalnız content/ altındaki bilinen ITSM paketleri yüklenir.
+export const scenarioPacks = { "itsm-v1": "itsm-v1.json", "itsm-v2": "itsm-v2.json" };
+export function loadPack(id = "itsm-v1") {
+  const file = scenarioPacks[id];
+  if (!file) throw new Error(`Bilinmeyen senaryo paketi: ${id}. Seçenekler: ${Object.keys(scenarioPacks).join(", ")}`);
+  return loadScenario(new URL(`../content/${file}`, import.meta.url));
+}

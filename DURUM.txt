@@ -1,5 +1,5 @@
 MAVİ VADİ · DEVAM KAYDI
-Güncelleme: 4 Kasım 2026, Europe/Istanbul · Claude Code (bulut oturumu)
+Güncelleme: 4 Kasım 2026 (ikinci oturum), Europe/Istanbul · Claude Code (bulut oturumu)
 
 KORUNAN KARARLAR
 - 4 Kasım 2026, kullanıcı: 6 Kasım tarihi esnetilebilir. Hedef: ITIL süreçlerinin (olay, talep, büyük olay, değişiklik, CMDB) işletildiği, öğretici, "vay" anları olan eğlenceli simülasyon.
@@ -11,7 +11,11 @@ KAYNAK VE ORTAM
 - Depo: Gokhanagingil/simulasyon. Dal: claude/vigilant-lamport-uvbini (PR #4 başı 7ede7bd üzerine kuruldu).
 - main: d9193d0 (7 Ekim). PR #4: açık, 15 commit.
 - Çalışan URL: Bu oturumda yayın yapılmadı. Eski ChatGPT Site'ın hangi commit'i çalıştırdığı doğrulanamadı.
-- Niles: Bulut ortamı ağ politikası niles-grc.com'u engelliyor (proxy 403). DOĞRULANAMADI.
+- Niles (ikinci oturum): niles-grc.com erişilebilir. NILES_USERNAME / NILES_PASSWORD ortam değişkenleriyle POST /api/auth/login 200 döndü.
+  - Hesap: admin rolü, aktif, ITSM ve GRC alanlarına erişim var, global admin değil, şifre değiştirme veya MFA zorunluluğu yok.
+  - Kiracı kimliği, runtime-config.js'deki bilgi modülü izin listesindeki kiracıyla AYNI DEĞİL. Mavi Vadi eğitim kiracısı olup olmadığı DOĞRULANMADI.
+  - Varsayılan Python User-Agent'ı Cloudflare tarafından engelleniyor (1010); standart bir User-Agent ile geçiyor.
+  - Niles'ta okuma veya yazma yapılmadı.
 
 BU OTURUMDA TAMAMLANAN
 - Yapay zekâ eğitmen çekirdeği:
@@ -40,19 +44,33 @@ DOĞRULAMA
 - İnsan provası: YAPILMADI.
 - Eski pilot dosyaları için hash koruma testi, server/app.js ve server/handler.js değişikliği nedeniyle bilinçli olarak güncellendi.
 
+İKİNCİ OTURUMDA TAMAMLANAN
+- Senaryo v2 "Büyük Açılış Günü", Perde 0–2: editions/itsm/content/itsm-v2.json (id itsm-v2, 2.0.0-taslak.1, 75 dk, 6 kart).
+  - Perde 1: turnike olayı, katalog talebi, sponsor önceliği.
+  - Perde 2: çit büyük olayı, Korsan acil değişikliği, Nermin Hoca iletişim görevi.
+  - Belge: editions/itsm/docs/SENARYO-V2.md
+- Perde dersleri: bölümlere isteğe bağlı lesson/review alanları eklendi.
+  - Doğrulama: server/scenario-config.js
+  - Akış betiği (ders → oyna → değerlendir): server/facilitator.js
+- Paket seçimi: SCENARIO_PACK=itsm-v1|itsm-v2 (server/content.js loadPack, server/index.js). Varsayılan v1.
+- Doğrulama:
+  - npm test: 262 test; 261 geçti, 1 atlandı, 0 başarısız. Ön koşul: önceden kurulu Playwright, git'e girmeyen node_modules klasörüne bağlanmalı (ln -s /opt/node-tools/node_modules/playwright editions/itsm/node_modules/playwright). Bağlantı olmazsa ux-visual "modül bulunamadı" hatasıyla düşer (ortam sorunu).
+  - Yeni testler: test/scenario-v2.test.js (8 test).
+  - npm run check: geçti.
+  - Yerel sunucu SCENARIO_PACK=itsm-v2 ile açıldı; eğitmen konsolu "Tek kural" dersini anlattı (docs/senaryo-v2-ders.png).
+  - İnsan provası: YAPILMADI.
+
 AÇIK İŞLER
-1. Senaryo v2 "Büyük Açılış Günü": plan belgesindeki 5 perdelik kurgu JSON paket olarak yazılacak ve motora uyarlanacak. Kullanıcı girdisi gerekmiyor; süre tercihi (150 / 90 dk) netleşirse daha iyi.
+1. Senaryo v2: Perde 0–2 yazıldı. Perde 3 (problem, CMDB etki analizi, CAB; hayvan modeli v2'ye uyarlanmalı) ve Perde 4 (gün sonu) yazılacak. Süre tercihi (150 / 90 dk) hâlâ açık.
 2. "Vay" katmanı: savaş odası modu, CMDB etki haritası, gün sonu belgeseli.
 3. Gerçek ses ve canlı yapay zekâ. Kullanıcı kararı gerekiyor:
    - TTS sağlayıcısı ve bütçe.
    - ANTHROPIC_API_KEY ortam değişkeni ve aylık tavan.
-4. Niles. Kullanıcı girdisi gerekiyor:
-   - Ortam ağ ayarlarında niles-grc.com izinli alan olarak eklenmeli.
-   - NILES_USERNAME / NILES_PASSWORD ortam değişkeni olarak tanımlanmalı (sohbete yazılmamalı).
+4. Niles: erişim ve giriş tamam. Kullanıcı girdisi gerekiyor: hesabın kiracısı Mavi Vadi eğitim alanı mı? Sonra salt okuma envanter karşılaştırması (hizmet/CI/SLA) yapılabilir.
 5. Yayın ortamı kararı (ör. kendi Cloudflare hesabı) ve PR #4 merge kararı.
 
 SIRADAKİ UYGULANABİLİR ADIM
-Senaryo v2'nin Perde 1 ve Perde 2'sini (talep/olay ayrımı ve büyük olay savaş odası) content/ altında yeni paket olarak yazmak. Ardından eğitmen akış betiğine perde dersleri eklemek.
+Senaryo v2 Perde 3'ü (Mümtaz'ın sessizliği: problem kaydı, CMDB etki analizi, normal değişiklik ve CAB, saha doğrulaması) A3-* kimlikleriyle yazmak. Hayvan ve CMDB kanıt kurallarını v1'e özel E05/E06/E07 kancalarından pakete taşınabilir hâle getirmek. Ardından Perde 4 ve 90 dakikalık kısa sürüm.
 
 KULLANIM / ÜCRET
 - Ücretli API çağrısı yapılmadı. Plan limiti bu oturumda işi kesmedi.

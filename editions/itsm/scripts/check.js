@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
-import { loadScenario } from "../server/content.js";
+import { loadScenario, loadPack, scenarioPacks } from "../server/content.js";
 function files(path) {
   return readdirSync(path, { withFileTypes: true }).flatMap((entry) =>
     entry.isDirectory()
@@ -23,3 +23,7 @@ const scenario = loadScenario();
 console.log(
   `JavaScript syntax OK. Scenario: ${scenario.roles.length} roles, ${scenario.zones.length} zones, ${scenario.phases.reduce((n, p) => n + p.minutes, 0)} minutes.`,
 );
+for (const id of Object.keys(scenarioPacks)) {
+  const pack = loadPack(id);
+  console.log(`Pack ${id} ${pack.version}: ${pack.events.length} events, ${pack.phases.reduce((n, p) => n + p.minutes, 0)} minutes.`);
+}

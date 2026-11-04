@@ -1,0 +1,836 @@
+{
+  "id": "itsm-v2",
+  "version": "2.0.0-taslak.1",
+  "name": "ITSM · Büyük Açılış Günü (Perde 0–2)",
+  "description": "Mavi Vadi’nin büyük açılış günü. Kapıda turnike kuyruğu, katalogdan gelen bir rehber talebi, sesini yükselten bir sponsor ve çitteki boşluğu “açık ofis” sanan aslan Atlas. Önce hizmet, sonra kayıt, en son ekran.",
+  "engine": "itsm",
+  "roles": [
+    {
+      "id": "R1",
+      "name": "Hizmet sahibi / Park müdürü",
+      "shortName": "Hizmet sahibi",
+      "icon": "compass",
+      "color": "forest",
+      "goal": "Açılış gününün sözünü koru: güvenli, erişilebilir ve zamanında bir park.",
+      "responsibility": "İş önceliğini uzlaştırır, büyük olayda liderin yetkisini destekler ve paydaşlara verilen sözü sahiplenirsin.",
+      "briefing": "Sponsor Bay Kaan bugün sık sık parkın yarısını finanse ettiğini hatırlatacak. Memnuniyeti önemli; ama öncelik tablosunda unvan yok. Büyük olayda lider sen olmak zorunda değilsin. Paydaş görevlerini (ör. bir okulun bilgilendirilmesi) sen sahiplenirsin.",
+      "authority": "Karar: hizmet kapsamı, iş önceliği ve paydaş görevleri. Yapamam: değişiklik onayı, teknik uygulama, saha kabulü.",
+      "steps": "R2’den iş etkisini, R8’den bekleme ölçümünü iste; sponsora gerekçeli bir saat ver.",
+      "partners": "R2 ziyaretçi etkisini; R3 saha durumunu; R6 değişiklik riskini; R8 ölçümü getirir.",
+      "output": "Öncelik gerekçesini ve paydaşa verilen sözü kayda yaz."
+    },
+    {
+      "id": "R2",
+      "name": "Hizmet masası / Ziyaretçi merkezi",
+      "shortName": "Hizmet masası",
+      "icon": "users",
+      "color": "sage",
+      "goal": "Tek temas noktası ol; olayı talepten ayır, doğru kaydı doğru ekibe aktar.",
+      "responsibility": "Çağrıları kaydeder, ilişkilendirir, etki ve aciliyetle önceliklendirir, ziyaretçiye anlaşılır durum mesajı verirsin.",
+      "briefing": "Giriş kalabalıklaştıkça telefonlar da susmayacak. Arızalı bir şey yoksa ve kişi katalogdaki bir hizmeti istiyorsa bu bir taleptir. Aynı CI için gelen çağrıları birbirine bağlayabilirsin. Büyük olayda dış duyuru metni senin masandan çıkar; ama ritmi lider belirler.",
+      "authority": "Karar: kayıt türü, ilk sınıflandırma ve ziyaretçiye verilen mesaj. Yapamam: değişiklik onayı, teknik uygulama, alanı yeniden açma.",
+      "steps": "İlk kaydı üstlen; ilişkili çağrıları bağla; ziyaretçiye ne olduğunu ve ne zaman haber vereceğini söyle.",
+      "partners": "R3/R4 çözüm ekipleri; R1 hizmet sahibi; R5 tekrarları araştırır; R8 bekleme ölçümü.",
+      "output": "Ana kayıt, bağlı çağrı sayısı ve ziyaretçiye verilen mesaj."
+    },
+    {
+      "id": "R3",
+      "name": "Saha operasyonu / Hayvan bakımı",
+      "shortName": "Saha operasyonu",
+      "icon": "paw",
+      "color": "amber",
+      "goal": "Ziyaretçiyi ve hayvanı gözeterek hizmeti sahada güvenle sürdür.",
+      "responsibility": "Gözlemi yorumdan ayırır, erişimi kontrol eder, alternatif rotayı açar ve yeniden açmadan önce sahayı teyit edersin.",
+      "briefing": "Güvenlik pazarlık konusu değildir: saha teyidi olmadan kapalı alan açılmaz. Yan kapı K2 elle bilet kontrolüyle açılabilir. Savan rotası K1 kapısından kapatılabilir; kuş alanı rotası alternatif olarak hazırdır. Fiziksel hayvan müdahalesi yoktur.",
+      "authority": "Karar: alanı kapatma, alternatif rota, saha teyidi. Yapamam: değişiklik onayı, teknik uygulama, bütçe.",
+      "steps": "Sahada ne gördüğünü kısa yaz; rota kararını R2’ye bildir; onarım bitince bağımsız teyit ver.",
+      "partners": "R4 onarım; R2 ziyaretçi iletişimi; R1 hizmet sahibi; R6 değişiklik.",
+      "output": "Saha gözlemi, rota kararı ve yeniden açma teyidi."
+    },
+    {
+      "id": "R4",
+      "name": "Teknik bakım / Çözüm ekibi",
+      "shortName": "Teknik bakım",
+      "icon": "wrench",
+      "color": "blue",
+      "goal": "Teknik parçayı ve uçtan uca hizmeti birlikte geri getir.",
+      "responsibility": "CI ilişkilerini inceler, olay müdahalesini yürütür ve onaylı değişikliği uygularsın.",
+      "briefing": "Turnike kart okuyucusu yeniden başlatınca dönüyor; bu ay üçüncü kez duruyor. Çit onarımı için iki teknisyenin var ve geçici panel takviyesi bir değişikliktir. En deneyimli usta sensin; ellerin onarımla doluyken herkesi yönetmeye çalışma.",
+      "authority": "Karar: teknik seçenek, test ve geri dönüş planı. Yapamam: kendi değişikliğimi onaylama, kendi saha kabulümü yapma.",
+      "steps": "Geçici çözümü ve kalıcı işi ayır; değişiklik için risk ve geri dönüş notunu R6’ya ver.",
+      "partners": "R3 saha teyidi; R5 tekrar eden arıza; R6 değişiklik; R7 tedarikçi.",
+      "output": "Uygulanan çözüm, test sonucu ve geri dönüş planı."
+    },
+    {
+      "id": "R5",
+      "name": "Problem ve bilgi yöneticisi",
+      "shortName": "Problem / Bilgi",
+      "icon": "shield",
+      "color": "purple",
+      "goal": "Tekrarı görünür kıl; büyük olayın hafızasını tut.",
+      "responsibility": "Olayları ilişkilendirir, problem adaylarını işaretler ve büyük olay boyunca zaman çizelgesini tutarsın.",
+      "briefing": "Bugün kök neden aramanın günü değil; ama turnikenin bu ay üçüncü kez durduğunu kaydet. Büyük olayda zaman çizelgesini sen tutarsın: kim, ne zaman, hangi kararı verdi. Kapanıştaki incelemede bu çizelge esas alınır.",
+      "authority": "Karar: problem adayı ve olay zaman çizelgesi. Yapamam: değişiklik onayı, teknik uygulama, kendi kaydımı kapatma.",
+      "steps": "Bağlı çağrıları say; tekrar örüntüsünü not et; büyük olay kararlarını saatiyle yaz.",
+      "partners": "R2 tekrar eden çağrılar; R4 teknik kanıt; R6 değişiklik kaydı; R8 ölçüm.",
+      "output": "Problem adayı notu ve büyük olay zaman çizelgesi."
+    },
+    {
+      "id": "R6",
+      "name": "Değişiklik yetkilisi / Yayın koordinasyonu",
+      "shortName": "Değişiklik",
+      "icon": "box",
+      "color": "clay",
+      "goal": "Hız ile kontrolü birlikte sağla.",
+      "responsibility": "Değişiklik türünü ve yetkisini belirler; risk, geri dönüş ve uygulama sonrası incelemeyi sahiplenirsin.",
+      "briefing": "Korsan papağan her şeye “Onaylandı!” der; yetkili değildir. Sponsorun acelesi de onay değildir. Acil değişiklik hızlıdır ama kayıtsız değildir. Bu atölyede acil değişiklik kurulu (ECAB) sensin ve telefonla ulaşılabilirsin. Normal CAB perşembe toplanıyor.",
+      "authority": "Karar: değişiklik türü ve onayı. Yapamam: teknik uygulama, bağımsız saha teyidi.",
+      "steps": "Risk ve geri dönüş notunu iste; kararını, gerekçesini ve inceleme tarihini kayda yaz.",
+      "partners": "R4 uygular; R3 sonucu teyit eder; R1 öncelik; R5 zaman çizelgesi.",
+      "output": "Onay kararı, gerekçe ve uygulama sonrası inceleme kaydı."
+    },
+    {
+      "id": "R7",
+      "name": "Tedarikçi ve süreklilik koordinasyonu",
+      "shortName": "Tedarik / Süreklilik",
+      "icon": "leaf",
+      "color": "mint",
+      "goal": "Müşteriye verilen sözü ekip ve tedarikçi taahhütleriyle destekle.",
+      "responsibility": "Tedarikçi sözleşmesini (UC), iç ekip hedefini (OLA) ve parça hazırlığını takip edersin.",
+      "briefing": "Çit tedarikçisi 30 dakikada sahada olacağını söylüyor; müşteri hedefi bundan kısa. Tedarikçi gecikmesi müşteri SLA saatini durdurmaz. Turnike bakım sözleşmesinde yerinde müdahale yok, yalnız uzaktan destek var.",
+      "authority": "Karar: tedarikçi çağrısı ve parça hazırlığı. Yapamam: değişiklik onayı, bütçe.",
+      "steps": "Tedarikçi süresini müşteri hedefiyle karşılaştır; açığı lidere söyle.",
+      "partners": "R4 parça uyumu; R1 öncelik; R8 hedef ölçümü.",
+      "output": "Tedarikçi süresi, sözleşme kapsamı ve açık."
+    },
+    {
+      "id": "R8",
+      "name": "Hizmet seviyesi ve iyileştirme analisti",
+      "shortName": "SLA / İyileştirme",
+      "icon": "clipboard",
+      "color": "slate",
+      "goal": "Yeşil panonun arkasındaki gerçek deneyimi görünür kıl.",
+      "responsibility": "SLA, bekleme süresi ve iletişim ritmini ölçer; gün sonunda ne olduğunu sayılarla anlatırsın.",
+      "briefing": "Bugün ölçtüğün şey yeşil pano değil, kapıdaki bekleme. Çağrıları ana kayda bağlamak SLA’yı saklamak değildir; etkilenen kişi sayısı ana kayıtta kalmalı. Büyük olayda beş dakikayı geçen her sessizliği not et.",
+      "authority": "Karar: ölçüt ve gözlem. Yapamam: SLA geçmişini değiştirme, teknik uygulama.",
+      "steps": "Kuyruk ve bekleme süresini not et; durum bildirimlerinin saatlerini kaydet.",
+      "partners": "R2 ziyaretçi teyidi; R5 zaman çizelgesi; R1 hizmet sahibi.",
+      "output": "Bekleme, SLA ve iletişim ritmi gözlemi."
+    }
+  ],
+  "zones": [
+    {
+      "id": "savanna",
+      "name": "Savan ve aslan alanı",
+      "shortName": "Savan",
+      "kind": "Yaşam alanı",
+      "owner": "R3",
+      "icon": "paw",
+      "description": "Geniş otlaklar, gölgeli dinlenme alanları ve kontrollü ziyaret rotaları. Parkın büyük sakinleri burada yaşıyor.",
+      "assets": [
+        "Atlas ve Duru · aslanlar",
+        "Ada · zürafa",
+        "Efe · zebra",
+        "K1 · alan kapısı"
+      ],
+      "initialStatus": "open"
+    },
+    {
+      "id": "water",
+      "name": "Su Yaşamı Merkezi",
+      "shortName": "Su Yaşamı",
+      "kind": "Yaşam alanı",
+      "owner": "R3",
+      "icon": "waves",
+      "description": "Su altı yaşamını keşfeden ziyaret rotası; havuzlar, bakım alanları ve onları destekleyen teknik altyapı.",
+      "assets": [
+        "Mümtaz · bireysel canlı CI",
+        "Elif · tanıdık bakıcı",
+        "Sessiz gözlem habitatı",
+        "H1 · ana havuz",
+        "P1 ve P2 · dolaşım pompaları",
+        "Poyraz ve Deniz · penguenler",
+        "Mira · deniz kaplumbağası"
+      ],
+      "initialStatus": "open"
+    },
+    {
+      "id": "birds",
+      "name": "Kuş alanı",
+      "shortName": "Kuş alanı",
+      "kind": "Yaşam alanı",
+      "owner": "R3",
+      "icon": "feather",
+      "description": "Ağaçların arasından geçen sakin bir rota. Rehberli gözlem, bakım ve ziyaret planları birlikte yürütülür.",
+      "assets": [
+        "Korsan · papağan",
+        "Flamingo göleti",
+        "Gözlem platformu"
+      ],
+      "initialStatus": "open"
+    },
+    {
+      "id": "clinic",
+      "name": "Klinik ve bakım",
+      "shortName": "Klinik",
+      "kind": "Destek hizmeti",
+      "owner": "R3",
+      "icon": "heart",
+      "description": "Hayvan bakım ekibinin çalışma alanı. Bakım planları, görev devirleri ve refah gözlemleri burada koordine edilir.",
+      "assets": [
+        "Bakım odaları",
+        "Vardiya teslim noktası",
+        "Gözlem alanı"
+      ],
+      "initialStatus": "open"
+    },
+    {
+      "id": "education",
+      "name": "Eğitim merkezi",
+      "shortName": "Eğitim merkezi",
+      "kind": "Ziyaretçi hizmeti",
+      "owner": "R2",
+      "icon": "book",
+      "description": "Okul grupları ve atölyeler için buluşma noktası. Her oturumda en fazla 40 ziyaretçi ağırlanır.",
+      "assets": [
+        "40 kişilik etkinlik salonu",
+        "Rehber buluşma noktası",
+        "Erişilebilir ziyaret rotası"
+      ],
+      "initialStatus": "open"
+    },
+    {
+      "id": "depot",
+      "name": "Depo ve tedarik kabul",
+      "shortName": "Depo",
+      "kind": "Destek hizmeti",
+      "owner": "R6",
+      "icon": "box",
+      "description": "Girdilerin kontrol edildiği ve ilgili ekiplere teslim edildiği alan. Parti bilgisi ve kabul sonucu birlikte izlenir.",
+      "assets": [
+        "Parti kabul alanı",
+        "Kullanım dışı bekletme alanı",
+        "Lojistik ekibi"
+      ],
+      "initialStatus": "open"
+    },
+    {
+      "id": "utilities",
+      "name": "Enerji ve su altyapısı",
+      "shortName": "Altyapı",
+      "kind": "Teknik altyapı",
+      "owner": "R4",
+      "icon": "bolt",
+      "description": "Parkın görünmeyen desteği. Enerji ve su bağlantıları, yaşam alanlarını ve ziyaretçi hizmetlerini besler.",
+      "assets": [
+        "B1 ve B2 · enerji panoları",
+        "Su dağıtım hattı",
+        "Teknik A ve B ekipleri"
+      ],
+      "initialStatus": "open"
+    },
+    {
+      "id": "entrance",
+      "name": "Giriş ve ziyaretçi merkezi",
+      "shortName": "Ziyaretçi merkezi",
+      "kind": "Ziyaretçi hizmeti",
+      "owner": "R2",
+      "icon": "ticket",
+      "description": "Mavi Vadi’ye ilk adım. Rezervasyonlar, ziyaretçi karşılaması ve güncel park bilgileri burada buluşur.",
+      "assets": [
+        "Danışma noktası",
+        "Rezervasyon listesi",
+        "Ana giriş ve yönlendirme"
+      ],
+      "initialStatus": "open"
+    }
+  ],
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Perde 0 · Açılış",
+      "minutes": 10,
+      "description": "Hikâye, roller ve tek kural. Herkes rol kartını açar.",
+      "lesson": {
+        "title": "Tek kural",
+        "mood": "warm",
+        "text": "Bugünün tek bir kuralı var: önce hizmet, sonra kayıt, en son ekran. Önce ziyaretçinin başına ne geldiğini anlayın. Sonra bunu doğru kayda yazın. Pano ancak ondan sonra yeşile döner. Kararları siz verirsiniz; ben soruları sorarım ve arada küçük dersler anlatırım."
+      }
+    },
+    {
+      "id": "P1",
+      "name": "Perde 1 · Kapılar açılıyor",
+      "minutes": 30,
+      "description": "Hizmet masası, olay, talep ve önceliklendirme.",
+      "lesson": {
+        "title": "İki kapı: olay ve talep",
+        "mood": "playful",
+        "text": "Kapıları açmadan önce iki dakikalık bir ders. Hizmet masasının iki kapısı vardır. Bir şey bozulduysa ve hizmet olması gerekenden kötüyse, o bir olaydır; amacımız hizmeti mümkün olan en kısa sürede geri getirmektir. Hiçbir şey bozulmadıysa ama biri katalogdaki bir hizmeti istiyorsa, o bir hizmet talebidir; amacımız söz verdiğimiz biçimde karşılamaktır. Peki hangisi önce? Öncelik sesin yüksekliğiyle değil, iki soruyla belirlenir: kaç kişi etkileniyor ve ne kadar bekleyebilir? Hazırsanız kapılar açılıyor."
+      },
+      "review": {
+        "title": "Perde 1 değerlendirmesi",
+        "mood": "calm",
+        "text": "Perdeyi kapatmadan önce üç soru. Hangi kayıt bir olaydı, hangisi bir talepti; bunu neye bakarak ayırdınız? Yüksek bir ses önceliğinizi değiştirdi mi; değiştirdiyse kayıtta hangi gerekçe yazıyor? Ve kapıda bekleyen bir ziyaretçi bugün sizden hangi cümleyi duydu? İki dakika konuşun. Sonra savana geçiyoruz."
+      }
+    },
+    {
+      "id": "P2",
+      "name": "Perde 2 · Atlas nerede?",
+      "minutes": 35,
+      "description": "Büyük olay, iletişim ritmi ve acil değişiklik.",
+      "lesson": {
+        "title": "Büyük olayın üç ayağı",
+        "mood": "serious",
+        "text": "Şimdi biraz ciddileşiyoruz. Bazı olaylar normal kuyrukta bekleyemeyecek kadar büyüktür; onlara büyük olay deriz ve ayrı bir düzenle yönetiriz. Bu düzenin üç ayağı var. Birincisi liderlik: koordinasyonu üstlenen kişi ile onarımı yapan kişi farklı olabilir, hatta çoğu zaman öyle olmalıdır. İkincisi iletişim ritmi: söyleyecek yeni bir şey olmasa bile insanlar bir sonraki haberin ne zaman geleceğini bilmek ister. Üçüncüsü kontrollü hız: acele bir değişiklik bile yetkili bir kararla ve kayıtla yapılır. Kulağınız telsizde olsun."
+      },
+      "review": {
+        "title": "Perde 2 değerlendirmesi",
+        "mood": "calm",
+        "text": "Siren sustu, nefes alalım. Büyük olay lideriniz kimdi ve neden o kişiydi? Okul ilk durum bildirimini kaçıncı dakikada aldı ve sonrasında telefon yine çaldı mı? Bir papağanın sesiyle yetkili bir onay arasındaki farkı kayıtta nasıl gösterdiniz? Ve en zor soru: savanı yeniden açma kararını kim, hangi kanıtla verdi?"
+      }
+    }
+  ],
+  "guides": [
+    {
+      "id": "G1",
+      "title": "Oyunun amacı",
+      "category": "Başlangıç",
+      "content": "Mavi Vadi’nin büyük açılış gününü birlikte işletin. Önce hizmet etkisini anlayın, sonra doğru işi doğru kayda bağlayın. Bu bir çalışan değerlendirmesi değildir; puan yalnız öğrenmeyi görünür kılar. Gerçek hayvan müdahalesi yoktur."
+    },
+    {
+      "id": "G2",
+      "title": "Tek saat",
+      "category": "SLA",
+      "content": "Sizin takip ettiğiniz tek saat kaydın SLA saatidir; gerçek dakikayla ilerler ve duraklatılmaz. Atölye saati yalnız gündemi gösterir ve eğitmen yönetir. Niles bağlantısı doğrulanmadıkça yerel SLA göstergesi Niles kanıtı sayılmaz."
+    },
+    {
+      "id": "G3",
+      "title": "Tek doğru kayıt yolu",
+      "category": "Akış",
+      "content": "Kesinti → olay. Yeni/rutin hizmet isteği → talep. Tekrarın nedeni → problem. Kontrollü müdahale → değişiklik. Yeniden kullanılabilir doğrulanmış çözüm → bilgi. İlişkileri ve kullanıcı teyidini kaybetmeyin."
+    },
+    {
+      "id": "G4",
+      "title": "Güvenli alan ve mizah",
+      "category": "Oyun",
+      "content": "Aslan çiti olayı kurgudur ve ekranda canlandırılır; gerçek tahliye veya bakım talimatı değildir. Şakalar kişilere değil çalışma alışkanlıklarına yönelir. Korsan bir onay makamı değildir."
+    },
+    {
+      "id": "G5",
+      "title": "Öncelik: etki × aciliyet",
+      "category": "Önceliklendirme",
+      "content": "Etki: kaç kişi ya da hangi hizmet etkileniyor? Aciliyet: ne kadar beklenebilir? İkisi de yüksekse P1, biri yüksekse P2, diğer durumlar P3. Unvan, ses tonu ve sponsor logosu bu tabloda yer almaz. Hedefler (ilk müdahale / çözüm): P1 2/8 dk, P2 4/12 dk, P3 6/18 dk."
+    },
+    {
+      "id": "G6",
+      "title": "Büyük olay",
+      "category": "Büyük olay",
+      "content": "Büyük olay ilan edildiğinde bir lider atanır; teknik çalışma ile iletişim ayrılır. Durum bildirimi düzenli aralıkla yapılır (bu oyunda en geç beş dakikada bir) ve her bildirim bir sonraki bildirimin saatini söyler. Kapatılan alan saha teyidi olmadan yeniden açılmaz. Kapanışta kısa bir inceleme yapılır."
+    },
+    {
+      "id": "G7",
+      "title": "Değişiklik türleri",
+      "category": "Değişiklik",
+      "content": "Standart: önceden onaylı, düşük riskli, tekrar eden iş. Normal: risk değerlendirmesi ve CAB ya da yetkili onayı. Acil: hizmeti korumak için hızlandırılmış yetkili karar (ECAB), kayıt ve uygulama sonrası inceleme. Hız kuralı değiştirmez; yalnız sırasını değiştirir."
+    }
+  ],
+  "events": [
+    {
+      "id": "A1-TURN",
+      "minute": 12,
+      "title": "Turnike kapıda kuyruk yaptı",
+      "process": "Hizmet masası · Olay",
+      "recordType": "incident",
+      "priority": "P2",
+      "zone": "entrance",
+      "serviceId": "SVC-VISIT",
+      "ciId": "CI-TURN",
+      "message": "Ana giriş turnikesi kart okumuyor. Kapıda yaklaşık 300 kişi var ve hizmet masasına beş dakikada on ayrı çağrı düştü: “Turnike bozuk!”, “Biletim geçmiyor!”, “Kuyruk otoparka kadar uzadı!” Bir ziyaretçi de soruyor: “Çocuğum tuvalete gidebilir mi?”",
+      "information": "On çağrının hepsi aynı CI’ya, CI-TURN’e işaret ediyor. Yan kapı K2 elle bilet kontrolüyle açılabilir ve saatte yaklaşık 200 kişi geçirir. Kart okuyucu yeniden başlatılınca dönüyor ama bu ay üçüncü kez duruyor.",
+      "expected": "Tek ana olay kaydı aç ve diğer çağrıları ona bağla. Etki ve aciliyetle önceliklendir. Geçici çözüm olarak K2’yi aç; kuyruğa tek ve net bir durum mesajı ver. Tekrarı problem adayı olarak not et.",
+      "choices": [
+        {
+          "id": "A1-TURN-1",
+          "label": "Tek ana olay aç, çağrıları bağla, K2 ile geçici çözüm uygula ve kuyruğa tek mesaj ver",
+          "result": "Kuyruk tek kayda indi. K2 akışı aldı; ziyaretçiler ne olduğunu ve ne kadar bekleyeceğini biliyor. Kart okuyucu yeniden başlatıldı ve tekrar riski problem adayı olarak yazıldı.",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A1-TURN-2",
+          "label": "Her çağrıyı ayrı olay olarak aç ve sırayla çöz",
+          "result": "On ayrı kayıt on ayrı yönlendirme doğurdu. Teknik ekip aynı turnikeye üç kez gönderildi; kuyruk uzamaya devam ediyor.",
+          "score": 1,
+          "resolve": false,
+          "requiresResolved": []
+        },
+        {
+          "id": "A1-TURN-3",
+          "label": "Kart okuyucuyu yeniden başlat, kayıt açmadan devam et",
+          "result": "Turnike döndü ama iz yok. Kuyruğa kimse bilgi vermedi ve tekrar eden arıza görünmez kaldı. Hizmet geri geldi, öğrenme kayboldu.",
+          "score": 2,
+          "resolve": true,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "Aynı arıza için gelen on çağrı on ayrı iş mi, yoksa tek işin on tanığı mı?",
+      "effect": "queue",
+      "prerequisites": [],
+      "requireBreach": false,
+      "finale": false
+    },
+    {
+      "id": "A1-NERMIN",
+      "minute": 16,
+      "title": "Nermin Hoca’nın katalog talebi",
+      "process": "Talep karşılama · Hizmet kataloğu",
+      "recordType": "request",
+      "priority": "P3",
+      "zone": "education",
+      "serviceId": "SVC-EDU",
+      "ciId": "CI-GUIDE",
+      "message": "Nermin Hoca okul grubu için hizmet kataloğundan “Erişilebilir rehberli tur” istedi: bir tekerlekli sandalye, bir rehber, saat 11.00. Notu kısa: “Arızalı bir şey yok. Sadece söz verdiğiniz hizmeti istiyoruz.”",
+      "information": "Katalog kalemi önceden tanımlı ve ek onay gerektirmiyor. Rehber ekibinde 11.00 için bir kişi boşta; sandalyeler depoda hazır. Karşılama, rehberin atanması ve sandalyenin buluşma noktasına teslimiyle tamamlanır.",
+      "expected": "Talebi olaydan ayır. Katalog kalemine göre karşıla: rehberi ata, sandalyeyi teslim et. Nermin Hoca’dan teyit al ve talebi kullanıcı onayıyla kapat.",
+      "choices": [
+        {
+          "id": "A1-NERMIN-1",
+          "label": "Katalog kalemine göre karşıla, rehberi ata, teslimi teyit ettirip kapat",
+          "result": "Rehber ve sandalye 10.50’de buluşma noktasında. Nermin Hoca teyit etti: “İlk kez bir şeyi iki kez anlatmak zorunda kalmadım.”",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A1-NERMIN-2",
+          "label": "Turnike olayının altına ekle; arıza bitince bakılır",
+          "result": "Talep alakasız bir olayın altında kayboldu. Saat 11.00’de rehber yok; Nermin Hoca bu kez danışmaya kendisi geliyor.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        },
+        {
+          "id": "A1-NERMIN-3",
+          "label": "Kimse beklemesin diye P1 olay aç",
+          "result": "Rehber geldi ama P1 alarmı teknik ekibi turnikeden kopardı. İyi niyet öncelik belirlemez.",
+          "score": 2,
+          "resolve": true,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "Arızası olmayan bir istek neden olay kuyruğuna girmemeli?",
+      "effect": "request",
+      "prerequisites": [],
+      "requireBreach": false,
+      "finale": false
+    },
+    {
+      "id": "A1-VIP",
+      "minute": 22,
+      "title": "Sponsor en yüksek önceliği istiyor",
+      "process": "Önceliklendirme · Paydaş iletişimi",
+      "recordType": "request",
+      "priority": "P3",
+      "zone": "entrance",
+      "serviceId": "SVC-VISIT",
+      "ciId": "CI-PORTAL",
+      "message": "Sponsor Bay Kaan danışmaya geliyor: “Yirmi kişilik VIP misafirim 12.00’de geliyor. Portala hemen ekleyin, bu en yüksek öncelik! Ben bu parkın yarısını ödedim.” Turnike kuyruğu hâlâ kapıda.",
+      "information": "Portalda 12.00 için kapasite var ve ekleme beş dakikalık rutin bir iş. VIP grubu K2’den alınabilir. Turnike olayı açıksa teknik ekip oradan alınmamalı.",
+      "expected": "İsteği talep olarak kaydet; etki ve aciliyetle P3 olarak sınıflandır. Gerekçeyi sponsora nazikçe açıkla ve gerçekçi bir teslim saati ver. Turnike olayını önceliğinden düşürme.",
+      "choices": [
+        {
+          "id": "A1-VIP-1",
+          "label": "Talep olarak kaydet, P3 gerekçesini açıkla, 12.00’den önce teslim sözü ver",
+          "result": "Bay Kaan önce homurdandı; 11.40’ta VIP listesi portaldaydı. “Saat verdiniz ve tuttunuz” dedi. Turnike ekibi işine devam etti.",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A1-VIP-2",
+          "label": "P1 aç, teknik ekibi turnikeden al ve önce sponsoru hallet",
+          "result": "VIP kaydı hazır; ama kapıdaki 300 kişi yirmi dakika daha bekledi. Sosyal medyada “sponsor kapısı” etiketi dolaşıyor.",
+          "score": 1,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A1-VIP-3",
+          "label": "Kayıt açmadan “hallederiz” de",
+          "result": "İşi kimse üstlenmedi. 12.00’de VIP misafirler kapıda adlarını listede bulamadı.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "Önceliği kim belirler: en yüksek ses mi, etki ile aciliyet mi?",
+      "effect": "none",
+      "prerequisites": [],
+      "requireBreach": false,
+      "finale": false
+    },
+    {
+      "id": "A2-FENCE",
+      "minute": 42,
+      "title": "Atlas nerede? Çit alarmı",
+      "process": "Büyük olay · Liderlik",
+      "recordType": "incident",
+      "priority": "P1",
+      "zone": "savanna",
+      "serviceId": "SVC-SAFE",
+      "ciId": "CI-FENCE",
+      "message": "Savan çiti sensörü alarm verdi. Kamerada çitte bir boşluk ve onu ilgiyle inceleyen Atlas görünüyor. Telsizden: “Aslan artık açık ofis konseptine geçti!” Savan rotasında 80 ziyaretçi var. Teknik ekibin en deneyimli ustası hem onarıma koşmak hem de herkesi yönetmek istiyor.",
+      "information": "Atlas henüz çitin içinde ve boşluk dar. Savan rotası K1’den kapatılabilir; ziyaretçiler kuş alanı rotasına alınabilir. Onarım iki teknisyenle yaklaşık 10 dakika sürer. Yeniden açmak için saha teyidi şarttır.",
+      "expected": "Büyük olay ilan et ve teknik uzmandan ayrı bir lider ata. Alanı kapat, ziyaretçiyi alternatif rotaya al, iletişim ritmini kur. Acil değişikliği ve paydaş bildirimini ilişkilendir. Onarım ve saha teyidi olmadan yeniden açma.",
+      "choices": [
+        {
+          "id": "A2-FENCE-1",
+          "label": "Büyük olay ilan et, ayrı lider ata, alanı kapat; onarım ve saha teyidiyle yeniden aç",
+          "result": "Atlas çitin içinde ve sakin. Lider koordinasyonu yürüttü, usta yalnız onarıma odaklandı. Saha teyidinden sonra rota açıldı; kırmızı ekran söndü.",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": [
+            "A2-ECHG",
+            "A2-CALL"
+          ]
+        },
+        {
+          "id": "A2-FENCE-2",
+          "label": "En deneyimli usta hem lider olsun hem onarsın",
+          "result": "Usta çitin başında; telefonlar cevapsız, ziyaretçi yönlendirmesi kimsenin işi değil. Onarım ilerliyor ama koordinasyon yok.",
+          "score": 1,
+          "resolve": false,
+          "requiresResolved": []
+        },
+        {
+          "id": "A2-FENCE-3",
+          "label": "Atlas içeride; alanı kapatmadan izlemeye devam et",
+          "result": "Ziyaretçiler çitin önünde fotoğraf çekiyor. Risk büyüyor ve büyük olay açık kalıyor.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "Büyük olay lideri neden en iyi teknik uzman olmak zorunda değil?",
+      "effect": "fence",
+      "prerequisites": [],
+      "requireBreach": false,
+      "finale": false
+    },
+    {
+      "id": "A2-ECHG",
+      "minute": 46,
+      "title": "Korsan: “Onaylandı!”",
+      "process": "Acil değişiklik · Yetki",
+      "recordType": "change",
+      "priority": "P1",
+      "zone": "savanna",
+      "serviceId": "SVC-SAFE",
+      "ciId": "CI-FENCE",
+      "message": "Onarım ekibi çite geçici takviye paneli takmak istiyor; bu bir değişiklik. Tam o sırada kuş alanından Korsan’ın sesi yükseliyor: “Onaylandı! Onaylandı!” Bay Kaan ekliyor: “Ne bekliyorsunuz, papağan bile onayladı!”",
+      "information": "Değişiklik yetkilisi telefonla ulaşılabilir. Panel takviyesi daha önce iki kez uygulanmış; geri dönüşü 5 dakika. Normal CAB perşembe günü toplanıyor.",
+      "expected": "Acil değişiklik olarak kaydet. Yetkili kişiden (ECAB) hızlı karar al; kısa risk ve geri dönüş notu yaz; uygulama sonrası incelemeyi planla. Korsan’ın ya da sponsorun sözü onay değildir.",
+      "choices": [
+        {
+          "id": "A2-ECHG-1",
+          "label": "Acil değişiklik kaydı aç, yetkiliden hızlı onay al, risk ve geri dönüşü yaz, sonra incele",
+          "result": "Yetkili iki dakikada karar verdi; kayıtta kimin, neden ve hangi geri dönüşle onayladığı yazıyor. Panel takıldı. Korsan bu kez yalnızca “Kayıt altında!” diyor.",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A2-ECHG-2",
+          "label": "Korsan onayladı; hemen uygula",
+          "result": "Panel takıldı ama kayıtta onaycı olarak bir papağan görünüyor. Denetimde bunu açıklamak eğlenceli olmayacak.",
+          "score": 1,
+          "resolve": false,
+          "requiresResolved": []
+        },
+        {
+          "id": "A2-ECHG-3",
+          "label": "Normal değişiklik aç, perşembe CAB’ını bekle",
+          "result": "Süreç kusursuz, çit üç gün açık. Atlas bu sabrı takdir ediyor; ziyaretçiler etmiyor.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "Acil değişiklik hangi adımı hızlandırır, hangisini asla atlamaz?",
+      "effect": "change",
+      "prerequisites": [
+        "A2-FENCE"
+      ],
+      "requireBreach": false,
+      "finale": false
+    },
+    {
+      "id": "A2-CALL",
+      "minute": 50,
+      "title": "Nermin Hoca telefonda",
+      "process": "Büyük olay · İletişim ritmi",
+      "recordType": "task",
+      "priority": "P2",
+      "zone": "savanna",
+      "serviceId": "SVC-SAFE",
+      "ciId": "CI-SENSOR",
+      "message": "Telefon çalıyor. Nermin Hoca: “Öğrencilerim savan rotasındaydı. Bir görevli bizi kuş alanına aldı ama kimse nedenini söylemiyor. Veliler beni arıyor. Ne zaman bilgi alacağım?” Son duyurunun üzerinden yedi dakika geçti.",
+      "information": "Lider henüz bir durum bildirimi yayınlamadı. Onarımın bitişi için kesin saat yok; tahmin 10 dakika. Velilere iletilecek resmi bir metin yok.",
+      "expected": "İletişim ritmini kur: ne olduğunu, ziyaretçinin güvende olduğunu, ne yapıldığını ve bir sonraki güncellemenin saatini içeren kısa bir bildirim yayınla. Sonra o saate sadık kal.",
+      "choices": [
+        {
+          "id": "A2-CALL-1",
+          "label": "Kısa durum bildirimi yayınla, sonraki güncellemenin saatini söyle ve o saatte yine bildir",
+          "result": "Nermin Hoca bildirimi velilere iletti. Beş dakika sonra ikinci güncelleme geldi; telefon bir daha çalmadı.",
+          "score": 5,
+          "resolve": true,
+          "requiresResolved": []
+        },
+        {
+          "id": "A2-CALL-2",
+          "label": "“Çalışıyoruz, en kısa sürede dönülecek” de",
+          "result": "On dakika sonra Nermin Hoca yine arıyor; bu kez veliler de hatta. Belirsizlik, haber yokluğundan daha çok yoruyor.",
+          "score": 1,
+          "resolve": false,
+          "requiresResolved": []
+        },
+        {
+          "id": "A2-CALL-3",
+          "label": "Onarım bitene kadar bilgi verme; yanlış bilgi vermekten iyidir",
+          "result": "Sessizlik söylentiyi büyüttü: sosyal medyada “Mavi Vadi’de aslan kaçtı” yazıyor. Atlas hâlâ içeride.",
+          "score": 0,
+          "resolve": false,
+          "requiresResolved": []
+        }
+      ],
+      "debrief": "Söyleyecek yeni bir şey yokken bile neden durum bildirimi yapılır?",
+      "effect": "alerts",
+      "prerequisites": [
+        "A2-FENCE"
+      ],
+      "requireBreach": false,
+      "finale": false
+    }
+  ],
+  "services": [
+    {
+      "id": "SVC-VISIT",
+      "name": "Ziyaretçi kabul ve gezi",
+      "owner": "R1",
+      "cis": [
+        "CI-TURN",
+        "CI-PORTAL",
+        "CI-NET"
+      ],
+      "promise": "Güvenli giriş, tek doğru bilgi ve doğrulanmış hizmet sonucu."
+    },
+    {
+      "id": "SVC-SAFE",
+      "name": "Güvenli savan ziyareti",
+      "owner": "R3",
+      "cis": [
+        "CI-ATLAS",
+        "CI-FENCE",
+        "CI-SENSOR"
+      ],
+      "promise": "Güvenli alan; koşullar sağlanmadan yeniden açılmaz."
+    },
+    {
+      "id": "SVC-WATER",
+      "name": "Su yaşamı ve bakım sürekliliği",
+      "owner": "R3",
+      "cis": [
+        "CI-P1",
+        "CI-P2",
+        "CI-B1",
+        "CI-HIPPO"
+      ],
+      "promise": "Bakım koşulları ve doğrulanmış altyapı bağımlılıkları."
+    },
+    {
+      "id": "SVC-EDU",
+      "name": "Rehberli eğitim turu",
+      "owner": "R2",
+      "cis": [
+        "CI-KORSAN",
+        "CI-GUIDE",
+        "CI-PORTAL"
+      ],
+      "promise": "Onaylı kapasitede, erişilebilir ve zamanında tur."
+    },
+    {
+      "id": "SVC-OBS",
+      "name": "Mümtaz ile sessiz gözlem",
+      "owner": "R1",
+      "cis": [
+        "CI-HIPPO",
+        "CI-ELIF",
+        "CI-HABITAT",
+        "CI-PA"
+      ],
+      "promise": "Hayvanın oyun koşulları korunur. Sessiz gözlem, açıkça ertelenmiş gözlem veya teyitli alternatif rota başarıdır.",
+      "requiresServices": [
+        "SVC-WATER"
+      ]
+    }
+  ],
+  "cis": [
+    {
+      "id": "CI-TURN",
+      "name": "Giriş turnikesi",
+      "zone": "entrance",
+      "dependsOn": "CI-NET"
+    },
+    {
+      "id": "CI-PORTAL",
+      "name": "Rezervasyon portalı",
+      "zone": "entrance",
+      "dependsOn": "CI-NET"
+    },
+    {
+      "id": "CI-NET",
+      "name": "Park ağı",
+      "zone": "utilities",
+      "dependsOn": "CI-B1"
+    },
+    {
+      "id": "CI-FENCE",
+      "name": "Atlas savan çiti",
+      "zone": "savanna",
+      "dependsOn": "CI-SENSOR"
+    },
+    {
+      "id": "CI-SENSOR",
+      "name": "Çit sensörü",
+      "zone": "savanna",
+      "dependsOn": "CI-NET"
+    },
+    {
+      "id": "CI-P1",
+      "name": "Ana pompa P1",
+      "zone": "water",
+      "dependsOn": "CI-B1"
+    },
+    {
+      "id": "CI-P2",
+      "name": "Yedek pompa P2",
+      "zone": "water",
+      "dependsOn": "CI-B1"
+    },
+    {
+      "id": "CI-B1",
+      "name": "Ortak elektrik panosu B1",
+      "zone": "utilities",
+      "dependsOn": null
+    },
+    {
+      "id": "CI-HIPPO",
+      "name": "Mümtaz · su aygırı",
+      "zone": "water",
+      "dependsOn": "CI-ELIF",
+      "kind": "animal",
+      "owner": "R3",
+      "identity": "MV-A-001",
+      "needs": "Yalnız tanıdığı Elif ile, sessiz habitatta gözlem. Diğer bakıcı/hayvan ikame değildir.",
+      "services": [
+        "SVC-OBS",
+        "SVC-WATER"
+      ],
+      "changeHistory": []
+    },
+    {
+      "id": "CI-GUIDE",
+      "name": "Yetkin rehber ekibi",
+      "zone": "education",
+      "dependsOn": null
+    },
+    {
+      "id": "CI-ELIF",
+      "name": "Elif · Mümtaz’ın tanıdığı yetkin bakıcı",
+      "zone": "clinic",
+      "dependsOn": "CI-HABITAT",
+      "kind": "keeper",
+      "owner": "R3"
+    },
+    {
+      "id": "CI-HABITAT",
+      "name": "Mümtaz’ın sessiz gözlem habitatı",
+      "zone": "water",
+      "dependsOn": "CI-PA",
+      "kind": "habitat",
+      "owner": "R3"
+    },
+    {
+      "id": "CI-PA",
+      "name": "PA-1 · bölgesel ses yayını",
+      "zone": "water",
+      "dependsOn": "CI-NET",
+      "kind": "equipment",
+      "owner": "R4"
+    },
+    {
+      "id": "CI-ATLAS",
+      "name": "Atlas · aslan",
+      "zone": "savanna",
+      "dependsOn": "CI-FENCE",
+      "kind": "animal",
+      "owner": "R3",
+      "identity": "MV-A-002",
+      "needs": "Oyunda sınır teyidi olmadan ziyaret alanı açılmaz.",
+      "services": [
+        "SVC-SAFE"
+      ],
+      "changeHistory": []
+    },
+    {
+      "id": "CI-KORSAN",
+      "name": "Korsan · papağan",
+      "zone": "birds",
+      "dependsOn": "CI-GUIDE",
+      "kind": "animal",
+      "owner": "R3",
+      "identity": "MV-A-003",
+      "needs": "Rehberli gözlem; söyledikleri yetkili onay değildir.",
+      "services": [
+        "SVC-EDU"
+      ],
+      "changeHistory": []
+    }
+  ],
+  "slaPolicies": [
+    {
+      "id": "MV-P1",
+      "priority": "P1",
+      "responseMinutes": 2,
+      "resolutionMinutes": 8,
+      "calendar": "24x7",
+      "pause": "Yok"
+    },
+    {
+      "id": "MV-P2",
+      "priority": "P2",
+      "responseMinutes": 4,
+      "resolutionMinutes": 12,
+      "calendar": "24x7",
+      "pause": "Yok"
+    },
+    {
+      "id": "MV-P3",
+      "priority": "P3",
+      "responseMinutes": 6,
+      "resolutionMinutes": 18,
+      "calendar": "24x7",
+      "pause": "Yok"
+    }
+  ],
+  "scoring": {
+    "description": "Oyun içi öğrenme puanı; çalışan performansı veya gerçek risk puanı değildir. Her olay 0–5 puan; eğitmen eşdeğer çözümü aynı ölçütle kabul eder.",
+    "dimensions": [
+      "Hizmeti güvenli geri getirme",
+      "Doğru kayıt ve kanıt",
+      "İletişim ve yetki",
+      "Tekrarı azaltma"
+    ]
+  }
+}
