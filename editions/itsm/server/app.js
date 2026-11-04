@@ -11,7 +11,7 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
 export function createApp(options={}){
  const scenario=options.scenario||loadScenario();
  const store=createStore(options.databasePath||'./data/mavi-vadi.sqlite',scenario,options.admin);
- const handle=createHandler({store,scenario,passwords:{hashPassword,verifyPassword,digest},secureCookies:options.secureCookies,platformOwnerEmail:options.platformOwnerEmail});
+ const handle=createHandler({store,scenario,passwords:{hashPassword,verifyPassword,digest},secureCookies:options.secureCookies,platformOwnerEmail:options.platformOwnerEmail,facilitator:options.facilitator});
  const server=createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');
   res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");

@@ -52,3 +52,7 @@ export const workshopScenarios = sqliteTable('workshop_scenarios', {
 export const simulationRuntime = sqliteTable('simulation_runtime', {
   workshop_id: text().primaryKey().references(() => workshops.id), revision: integer().notNull().default(0), state: text().notNull(),
 });
+
+export const facilitatorState = sqliteTable('facilitator_state', {
+  workshop_id: text().primaryKey().references(() => workshops.id), revision: integer().notNull().default(0), state: text().notNull(),
+});

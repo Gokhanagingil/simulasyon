@@ -2,6 +2,7 @@ import { workshopScenario, saveWorkshopScenario, durationSeconds, validateScenar
 import { publicRole, elapsedSeconds, currentPhase } from './domain.js';
 import { createDemo, demoAccounts } from './demo.js';
 import { readITSM, mutateITSM } from './itsm-engine.js';
+import { createFacilitator, loadFacilitator, publicContext } from './facilitator.js';
 
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status=status; }
@@ -18,8 +19,9 @@ const safeUser=user=>({id:user.id,username:user.username,name:user.name,trainer:
 const tokenFrom=request=>(request.headers.get('cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('mv_session='))?.slice(11);
 const randomToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
 
-export function createHandler({store,scenario:defaultScenario,passwords,secureCookies=false,platformOwnerEmail=''}) {
+export function createHandler({store,scenario:defaultScenario,passwords,secureCookies=false,platformOwnerEmail='',facilitator:facilitatorOptions={}}) {
   const {one,all,run}=store;
+  const facilitator=createFacilitator(facilitatorOptions);
   const attempts=new Map();
   const secure=secureCookies?'; Secure':'';
   const sessionCookie=token=>`mv_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800${secure}`;
@@ -62,6 +64,14 @@ export function createHandler({store,scenario:defaultScenario,passwords,secureCo
       phase:currentPhase(scenario.phases,seconds),members,announcements,note:note?.text||'',activity,
       itsm:await readITSM(store,scenario,id,!!user.trainer,membership?.role_id||null),
     };
+  }
+  // Eğitmen bağlamı her zaman rolü olmayan katılımcı görünümünden kurulur; böylece zarf ve uzman bilgisi modele hiç gitmez.
+  async function facilitatorContext(id,workshop,scenario) {
+    const maximum=durationSeconds(scenario),seconds=elapsedSeconds(workshop,Date.now(),maximum);
+    const [itsm,runs]=await Promise.all([readITSM(store,scenario,id,false,null),all('SELECT event_id FROM event_runs WHERE workshop_id=?',id)]);
+    const publicMessages=Object.fromEntries((itsm?.events||[]).map(e=>[e.id,e.message]));
+    return {scenario,workshop,seconds,releasedIds:runs.map(r=>r.event_id),publicMessages,itsm,
+      publicContext:publicContext({scenario,workshop,seconds,durationSeconds:maximum,itsm})};
   }
   async function body(request,limit=32768) {
     let bytes=0,parts=[];
@@ -138,13 +148,24 @@ export function createHandler({store,scenario:defaultScenario,passwords,secureCo
       if(path==='/api/workshops'&&method==='POST'){
         trainer(user);const input=await body(request),workshop=await store.createWorkshop(required(input.name,'Atölye adı',100));await store.log(workshop.id,user.id,'Atölye oluşturuldu.');return send(201,{workshop});
       }
-      const match=path.match(/^\/api\/workshops\/([a-f0-9-]+)(?:\/(state|clock|members|zones|announcements|note|itsm|scenario))?(?:\/([a-zA-Z0-9-]+))?$/);
+      const match=path.match(/^\/api\/workshops\/([a-f0-9-]+)(?:\/(state|clock|members|zones|announcements|note|itsm|scenario|facilitator))?(?:\/([a-zA-Z0-9-]+))?$/);
       if(!match)throw new HttpError(404,'İşlem bulunamadı.');
       const [,id,resource,target]=match,workshop=await access(id,user);
       const config=await workshopScenario(store,defaultScenario,id),scenario=config.pack;
       const roleExists=roleId=>scenario.roles.some(r=>r.id===roleId);
       if(resource==='scenario'){trainer(user);if(method==='GET')return send(200,config);if(method==='POST')return send(200,{pack:validateScenario((await body(request,512000)).pack)});if(method==='PUT'){const saved=await saveWorkshopScenario(store,defaultScenario,id,await body(request,512000));await store.log(id,user.id,`Senaryo güncellendi: sürüm ${saved.revision}.`);return send(200,saved);}}
       if(resource==='state'&&method==='GET')return send(200,await state(id,user));
+      if(resource==='facilitator'){
+        const ctx=await facilitatorContext(id,workshop,scenario);
+        if(method==='GET'&&!target)return send(200,facilitator.view(await loadFacilitator(store,id),ctx,!!user.trainer));
+        if(method==='POST'&&target==='ask'){
+          const membership=await one('SELECT role_id FROM memberships WHERE workshop_id=? AND user_id=?',id,user.id);
+          const input=await body(request,4096),result=await facilitator.ask({store,wid:id,question:input.question,ctx,user,role:membership?.role_id||null});
+          return send(200,{...result,facilitator:facilitator.view(await loadFacilitator(store,id),ctx,!!user.trainer)});
+        }
+        if(method==='POST'&&!target){trainer(user);await facilitator.act({store,wid:id,input:await body(request,8192),ctx,user});return send(200,facilitator.view(await loadFacilitator(store,id),ctx,true));}
+        throw new HttpError(404,'İşlem bulunamadı.');
+      }
       if(resource==='itsm'&&method==='POST'){await mutateITSM({store,scenario,wid:id,user,input:await body(request),revision:config.revision});return send(200,await state(id,user));}
       if(resource==='note'&&method==='PUT'){
         const input=await body(request);if(typeof input.text!=='string'||input.text.length>4000)throw new HttpError(400,'Not en fazla 4000 karakter olabilir.');

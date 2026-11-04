@@ -3,6 +3,12 @@ import { createApp } from "./app.js";
 const { server, store } = createApp({
   databasePath: process.env.DATABASE_PATH,
   secureCookies: process.env.COOKIE_SECURE === "true",
+  facilitator: {
+    apiKey: process.env.ANTHROPIC_API_KEY,
+    model: process.env.FACILITATOR_MODEL,
+    maxCalls: process.env.FACILITATOR_MAX_CALLS,
+    persona: { name: process.env.FACILITATOR_NAME },
+  },
   admin: {
     username: process.env.ADMIN_USERNAME,
     name: process.env.ADMIN_NAME,

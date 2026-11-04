@@ -11,6 +11,12 @@ async function dispatch(request: Request) {
     password: bindings.ADMIN_PASSWORD, name: bindings.ADMIN_NAME,
   }).then(store => createHandler({
     store, scenario, passwords, secureCookies: true, platformOwnerEmail: bindings.TRAINER_EMAIL,
+    facilitator: {
+      apiKey: bindings.ANTHROPIC_API_KEY,
+      model: bindings.FACILITATOR_MODEL,
+      maxCalls: bindings.FACILITATOR_MAX_CALLS,
+      persona: { name: bindings.FACILITATOR_NAME },
+    },
   })).catch(error => { ready = undefined; throw error; });
   try {
     return await (await ready)(request, { remoteAddress: request.headers.get('cf-connecting-ip') || 'unknown' });
