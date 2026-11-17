@@ -51,3 +51,8 @@ next-env.d.ts
 *.sqlite-wal
 *.tsbuildinfo
 !.env.example
+
+# Hetzner yayın paketi: örnek ayar dosyası izlenir, gerçek .env ve durum dosyaları izlenmez.
+!deploy/hetzner/.env.example
+deploy/hetzner/.state/
+deploy/hetzner/compose.override.yaml

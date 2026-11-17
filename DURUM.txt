@@ -90,7 +90,11 @@ AÇIK İŞLER
    - TTS sağlayıcısı ve bütçe.
    - ANTHROPIC_API_KEY ortam değişkeni ve aylık tavan.
 4. Niles: erişim ve giriş tamam. Kullanıcı girdisi gerekiyor: hesabın kiracısı Mavi Vadi eğitim alanı mı? Sonra salt okuma envanter karşılaştırması (hizmet/CI/SLA) yapılabilir.
-5. Yayın ortamı kararı (ör. kendi Cloudflare hesabı) ve PR #4 merge kararı.
+5. Yayın: 17 Kasım 2026, kullanıcı kararı: GRC portalının bulunduğu Hetzner sunucusunda, çalışan uygulamalara hiç dokunmadan yayınlanacak.
+   - Hazır paket: editions/itsm/deploy/hetzner (README, compose.yaml, preflight.sh, deploy.sh, remove.sh). Kendi Docker projesi/ağı/hacmi, kaynak sınırları, port açmayan Cloudflare Tunnel, kurulum öncesi/sonrası karşılaştırma.
+   - Bulut ortamında gerçek Docker ile sahte bir GRC konteyneri yanında denendi: GEÇTİ. Gerçek sunucuda ve gerçek tünelle DENENMEDİ (bu ortamdan sunucuya erişim yok).
+   - Kullanıcı girdisi gerekiyor: Cloudflare tünel belirteci, alt alan adı (öneri itsm.niles-grc.com), sunucuda Docker'ın kurulu olduğunun teyidi.
+6. PR #4 merge kararı.
 
 SIRADAKİ UYGULANABİLİR ADIM
 Faz 3 "vay" katmanı: public/cmdb-impact.js'i kullanan CMDB etki haritası (bir CI'ya tıklanınca bağlı CI'lar, hizmetler ve CI sahipleri kırmızıya döner), ardından A2-FENCE için savaş odası modu. Sonra 8 kişilik sentetik koşu ve insan provası.

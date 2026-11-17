@@ -1,0 +1,62 @@
+# Mavi Vadi ITSM · Hetzner yayını
+# Bu proje sunucudaki diğer uygulamalara dokunmaz:
+# - Kendi proje adı (mavi-vadi-itsm), kendi ağı ve kendi veri hacmi vardır; başka konteyner, ağ veya hacme bağlanmaz.
+# - Sunucuda hiçbir port açmaz. Dış erişim, yalnız dışarıya bağlanan Cloudflare Tunnel ile sağlanır;
+#   mevcut ters vekil (nginx/caddy/traefik), güvenlik duvarı ve DNS kayıtları değiştirilmez.
+# - CPU, bellek ve işlem sayısı sınırlıdır; GRC portalının kaynaklarını tüketemez.
+name: mavi-vadi-itsm
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    image: mavi-vadi-itsm:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000"
+      DATABASE_PATH: /app/data/mavi-vadi.sqlite
+      COOKIE_SECURE: "true"
+      SCENARIO_PACK: ${SCENARIO_PACK:-itsm-v2}
+    volumes:
+      - data:/app/data
+    networks: [internal]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  tunnel:
+    image: cloudflare/cloudflared:2025.4.0
+    profiles: [tunnel]
+    command: tunnel --no-autoupdate run
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}  # ön kontrol tünel modunda boş olmadığını denetler
+    depends_on:
+      app: { condition: service_healthy }
+    networks: [internal]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  data: {}
+
+networks:
+  internal: {}
