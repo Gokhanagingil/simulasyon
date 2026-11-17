@@ -48,6 +48,10 @@ test('login screen gets a public pack summary; v1 keeps its legacy layers, v2 tu
   assert.deepEqual(packFeatures(v1), { animal: true, learning: true, pumpLab: true, legacyPack: true });
   const state = (await f.members.R2(f.path + '/state')).body;
   assert.deepEqual(state.itsm.features, packFeatures(v2));
+  const legacy = await fixture(t, v1);
+  await legacy.itsm({ action: 'release', eventId: 'E01' });
+  const legacyEvent = (await legacy.members.R2(legacy.path + '/state')).body.itsm.events.find(e => e.id === 'E01');
+  assert.equal(legacyEvent.options, undefined, 'v1 pilot keeps free-text proposals without visible options');
 });
 
 test('participants see decision options and scenes but never results, scores or expected answers', async t => {
