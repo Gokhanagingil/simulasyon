@@ -13,7 +13,7 @@ const index = readFileSync(new URL('../public/index.html', import.meta.url), 'ut
 const brand = readFileSync(new URL('../public/brand.svg', import.meta.url)).toString('base64');
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const functionSource = (name, next) => source.slice(source.indexOf(`function ${name}(`), source.indexOf(`function ${next}(`));
-const loginHtml = vm.runInNewContext(`${functionSource('login', 'render')} login();`, { ctx: { auth: { platform: true } }, liveMap });
+const loginHtml = vm.runInNewContext(`${functionSource('login', 'render')} login();`, { ctx: { auth: { platform: true } }, liveMap, e: escape });
 
 function shellHtml() {
   const app = {};

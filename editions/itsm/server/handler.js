@@ -92,7 +92,7 @@ export function createHandler({store,scenario:defaultScenario,passwords,secureCo
     try {
       const url=new URL(request.url),path=url.pathname,method=request.method;
       if(path==='/health'&&method==='GET')return send(200,{ok:true});
-      if(method==='GET'&&path==='/api/auth/options')return send(200,{platform:!!platformOwnerEmail});
+      if(method==='GET'&&path==='/api/auth/options')return send(200,{platform:!!platformOwnerEmail,scenario:{id:defaultScenario.id,name:defaultScenario.name,roles:defaultScenario.roles.length,events:defaultScenario.events?.length||0,minutes:defaultScenario.phases.reduce((n,p)=>n+p.minutes,0),welcome:defaultScenario.welcome||null}});
       if(!['GET','HEAD'].includes(method)){
         if(request.headers.get('sec-fetch-site')==='cross-site')throw new HttpError(403,'İstek doğrulanamadı.');
         const origin=request.headers.get('origin');

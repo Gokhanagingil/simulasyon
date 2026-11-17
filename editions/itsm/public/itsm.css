@@ -261,3 +261,58 @@ label, form small, .login-form small, .or, .nav, .field-note,
 .brief-recall { margin-block: 16px; }
 .brief-recall > summary { font-weight: 700; padding: 12px 0; }
 .conflict-current { padding: 14px; border: 1px solid currentColor; border-radius: 8px; }
+
+/* Ekip kararı, kabul önerisi ve tartışma sorusu */
+.team-decision{border:1px solid #d6dfc9;border-radius:10px;padding:16px 18px;margin:0;background:#f8faf3;display:grid;gap:10px}
+.team-decision legend{font-weight:600;font-size:14px;color:var(--ink);padding:0 6px}
+.team-decision>p{font-size:13px;margin:0}
+.decision-option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #dfe5d6;border-radius:8px;background:#fff;font-size:14px;color:var(--ink);cursor:pointer}
+.decision-option input{width:auto;margin-top:4px;flex:none}
+.decision-option:has(input:checked){border-color:var(--green);background:#eef4e8;box-shadow:inset 3px 0 0 var(--green)}
+.proposal-banner{background:#fff;border:1px solid #e1d6b4;border-radius:8px;padding:10px 12px;font-size:13px}
+.debrief-card{background:#fff6dc;border:1px solid #e8d49c;border-radius:10px;padding:14px 16px;margin:14px 0}
+.debrief-card p{font-size:16px;color:#4d4227;margin:0;font-weight:500}
+
+/* Defne paneli */
+.defne-dock{position:fixed;right:20px;bottom:20px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:calc(100vw - 32px)}
+.defne-dock[hidden]{display:none}
+.defne-fab{display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:8px 18px 8px 8px;background:var(--green);color:#fff;font-weight:600;font-size:15px;box-shadow:0 10px 30px #183c4040;min-height:52px}
+.defne-fab:hover{background:#153b30}
+.defne-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f3b84a;color:#1f2d27;font-weight:700;font-size:17px;flex:none}
+.defne-dot{width:9px;height:9px;border-radius:50%;background:#f3b84a;opacity:0}
+.defne-dock.has-news .defne-dot{opacity:1;animation:siren 1.6s ease-in-out infinite}
+.defne-preview{max-width:360px;background:#fff;border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:12px 14px;font-size:14px;color:var(--ink);box-shadow:0 10px 30px #183c4026;cursor:pointer;animation:scene-arrive .4s ease-out both}
+.defne-preview b{color:var(--green)}
+.defne-panel{width:400px;max-width:100%;max-height:min(640px,calc(100dvh - 110px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 70px #183c4040;overflow:hidden}
+.defne-panel[hidden]{display:none}
+.defne-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#214d40;color:#fff}
+.defne-head b{display:block;font-size:16px}
+.defne-head small{display:block;font-size:12px;color:#c9dccd}
+.defne-close{margin-left:auto;background:none;border:0;color:#fff;font-size:24px;line-height:1;padding:4px 8px;min-height:40px}
+.defne-body{padding:14px 16px 16px;overflow:auto;display:grid;gap:12px}
+.defne-now{background:#f1f4e9;border-left:3px solid #8caa76;border-radius:8px;padding:12px 14px}
+.defne-now p{margin:0;font-size:15px;color:#2f4a3c;white-space:pre-line}
+.defne-lesson details{margin:0}
+.defne-lesson p{font-size:14px}
+.defne-ask{gap:6px}
+.defne-ask label{font-size:13px;font-weight:600;color:var(--ink)}
+.defne-ask-row{display:flex;gap:8px}
+.defne-ask-row input{flex:1;min-width:0}
+.defne-ask-row .btn{flex:none}
+.defne-ask-hint{font-size:12px!important}
+.defne-history{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.defne-history li{border-top:1px solid var(--line);padding-top:10px}
+.defne-q{font-size:13px;color:var(--muted);margin:0 0 4px;font-style:italic}
+.defne-a{font-size:14px;color:var(--ink);margin:0}
+.defne-a.is-flagged{color:var(--amber)}
+.defne-trainer{border-top:1px dashed #c9d3c2;padding-top:10px}
+.defne-trainer .actions{margin:6px 0 0}
+.defne-trainer .btn{font-size:13px;min-height:38px;padding:8px 12px}
+@media(max-width:760px){
+  .defne-dock{right:12px;left:12px;bottom:12px;align-items:stretch}
+  .defne-fab{align-self:flex-end}
+  .defne-panel{width:100%;max-height:calc(100dvh - 96px)}
+  .defne-preview{align-self:flex-end;max-width:100%}
+}
+@media print{.defne-dock{display:none!important}}
+.defne-dock.is-open .defne-fab{display:none}

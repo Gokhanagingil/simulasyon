@@ -16,6 +16,28 @@ Simülasyonu anlatan, görev veren ve soruları yanıtlayan eğitmen katmanı. S
    - **Seslendir:** eğitmenin yazdığı kısa notu seçilen tonla okutur.
 5. Katılımcılar aynı sayfayı kendi cihazlarında açtığında yalnız altyazıyı görür ve soru sorabilir. Yanıt salonda sesli okunur, eğitmen ise soruyu ve yanıtı günlükte görür.
 
+## Ana uygulamadaki Defne paneli (17 Kasım 2026)
+
+Her ekranın sağ altında **Defne** düğmesi var. Panel şunları gösterir:
+
+- O an anlatılan bölüm ("Şu an") ve sıradaki bölüm.
+- Bu perdenin dersi.
+- "Defne'ye sor" kutusu ve kişinin son soruları ile yanıtları ([mobil ekran](ux-defne-mobil.png)).
+- Eğitmen için: sıradaki bölümü anlatma, devralma ve konsolu açma düğmeleri.
+
+Panel kapalıyken Defne yeni bir şey anlattığında kısa bir önizleme belirir. Kart kapanış anlatımında önizleme doğrudan tartışma sorusunu gösterir. Konsol (`/facilitator.html`) salon ekranı için olduğu gibi duruyor; eğitmen alanında ve kontrol şeridinde bağlantısı var.
+
+## Kart kapanınca: sonuç ve tartışma sorusu
+
+Eğitmen bir kartın sonucunu kabul edince akış betiğinde `S-RESULT-<kart>` bölümü hazır olur. Defne kabul edilen sonucu ("Parktan haber: …") ve kartın tartışma sorusunu okur. Bu bölüm, kartın anonsundan hemen sonra sıralanır; otomatik akış açıksa kendiliğinden anlatılır.
+
+## Soru yanıtlama
+
+- Modele giden bağlam artık bu perdenin dersini, paketin herkese açık rehber kartlarını ve kapanmış kartların tartışma sorusunu da içeriyor. Rol zarfları, beklenen çözüm ve sonuç metinleri yine gitmiyor; testler bunu denetliyor.
+- Aynı katılımcının son iki sorusu ve yanıtı (20 dakika içinde) önceki mesajlar olarak gönderilir; "peki ya talep?" gibi devam soruları anlaşılır. Başka katılımcının geçmişi karışmaz.
+- Çevrimdışı bilgi tabanına CI sahipliği, acil değişiklik, geçici ve kalıcı çözüm, yeşil pano (karpuz etkisi), olay iletişimi ve karar yetkisi konuları eklendi. Konu bulunamazsa paketin rehber kartlarından en ilgilisi kısaca okunur; "bu perdenin dersi" sorusuna ders özeti verilir; "şimdi ne yapmalıyım" sorusu açık kayıtların adlarıyla yanıtlanır.
+- Düzeltilen hatalar: "CI" Türkçe küçük harfte "cı" olduğu için CMDB soruları eşleşmiyordu. "Acil değişiklik nasıl onaylanır?" gibi bilgi soruları "onay isteme" sanılıp geri çevriliyordu. "Değişiklik nedir?" yanıtı bir rol zarfıyla beş sözcük örtüştüğü için gizli bilgi filtresine takılıyordu.
+
 ## Perde dersleri ve değerlendirmeler
 
 Senaryo paketindeki bir bölüm `lesson` ve `review` alanları taşıyabilir. Her biri `{ "title", "text", "mood" }` biçimindedir; `mood` isteğe bağlıdır ve sıcak, oyunbaz, acil, ciddi, dikkat ya da sakin olabilir.
@@ -56,10 +78,9 @@ Hata, ret ya da tavan aşımında sistem çevrimdışı yanıtlayıcıya geçer 
 - Karar ya da onay isteyen sorular kibarca geri çevrilir ("kararı kim verir, hangi kanıt gerekir?"). Eğitmen kararı gerektiren konular insana aktarılır.
 - Katılımcı başına 4 saniyede bir soru sorulabilir; soru en fazla 500 karakter olabilir.
 
-## Bilinen eksikler (4 Kasım 2026)
+## Bilinen eksikler (17 Kasım 2026)
 
 - Gerçek bir Claude anahtarıyla çağrı yapılmadı; adaptör taklit istemciyle (mock) test edildi.
 - Ses şu an tarayıcının konuşma sentezi. İnsansı tonlama için ücretli bir TTS sağlayıcısı kararı bekleniyor (bkz. [yol haritası](YOL-HARITASI-2026-11.md)).
 - Mikrofonla sesli soru yok.
-- Ana uygulamadan konsola bağlantı henüz yok; adres doğrudan yazılarak açılıyor.
 - Yapay zekâ olay yayınlamayı önermiyor ("yönetmen modu" Faz 4'te).

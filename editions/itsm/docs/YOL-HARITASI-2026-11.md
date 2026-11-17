@@ -90,7 +90,7 @@ Ayrıntılı kullanım için bkz. [AI-EGITMEN.md](AI-EGITMEN.md).
 | Faz | İçerik | Bitti sayılması için |
 |---|---|---|
 | 2 | Senaryo v2'nin yazılması ve motora uyarlanması | Beş perde JSON'da hazır; her süreç bir katılımcı kararıyla işliyor; testler yeşil. **Durum (4 Kasım):** 150 dakikalık taslak hazır (beş perde, ara, 13 kart, perde dersleri, CI sahipliği); motorda uçtan uca oynanıyor. Bkz. [SENARYO-V2.md](SENARYO-V2.md). İnsan provası bekliyor. |
-| 3 | "Vay" katmanı: savaş odası modu, CMDB etki haritası, gün sonu belgeseli | Üçü tarayıcıda ekran görüntüsüyle kanıtlanmış. |
+| 3 | "Vay" katmanı: savaş odası modu, CMDB etki haritası, gün sonu belgeseli | Üçü tarayıcıda ekran görüntüsüyle kanıtlanmış. **Durum (17 Kasım):** hazırlık tamam: kartlara canlı sahne karakterleri, ekip kararı akışı, Defne paneli ve sonuç + tartışma sorusu anlatımı eklendi. Üç "vay" ekranı henüz yok. |
 | 4 | Gerçek insansı ses (TTS sağlayıcısı) ve sesli soru (mikrofon). Yönetmen modu: yapay zekâ olay yayınlamayı önerir, eğitmen tek dokunuşla onaylar. Takılan role ipucu verir. | Seçilen sesle üç örnek metnin dinleme testi; 2 saniyenin altında yanıt gecikmesi. |
 | 5 | Niles entegrasyonu: Mavi Vadi tenant'ı, katalog, CI'lar, SLA politikaları, rol başına test kullanıcıları. Simülasyon Niles kaydının durumunu ve SLA ihlalini okur; Defne bunu anlatır. | Niles'ta açılan gerçek bir kaydın SLA ihlali simülasyon ekranında ve anlatımda görünüyor. |
 | 6 | Prova: 8 ayrı kullanıcıyla sentetik koşu, ardından insan pilotu ve senaryoya uygun eğitmen kılavuzu | Kaydedilmiş prova sonucu ve kullanıcı geri bildirimi. |

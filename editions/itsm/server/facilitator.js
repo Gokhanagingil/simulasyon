@@ -47,7 +47,8 @@ export function announceEvent(scenario, event) {
 }
 
 // Akış betiği; senaryo paketinden deterministik üretilir. Gizli alan içermez.
-export function buildRunOfShow(scenario, persona = {}, events = scenario.events) {
+// outcomes: { eventId: kabul edilen sonuç metni } — kart kapandıktan sonra sonuç ve tartışma sorusu anlatılır.
+export function buildRunOfShow(scenario, persona = {}, events = scenario.events, outcomes = {}) {
   const name = personaName(persona);
   const phases = scenario.phases || [];
   const segments = [
@@ -77,6 +78,11 @@ export function buildRunOfShow(scenario, persona = {}, events = scenario.events)
   for (const event of events) {
     const spoken = announceEvent(scenario, event);
     segments.push({ id: `S-EVENT-${event.id}`, kind: 'event', title: event.title, when: { type: 'event', event: event.id }, mood: spoken.mood, pace: spoken.pace, text: spoken.text });
+    if (outcomes[event.id] !== undefined) {
+      const result = String(outcomes[event.id] || '').trim();
+      segments.push({ id: `S-RESULT-${event.id}`, kind: 'result', title: `${event.title} · sonuç`, when: { type: 'resolved', event: event.id }, mood: 'calm',
+        text: `${event.title} kaydı kapandı. ${result ? `Parktan haber: ${result} ` : ''}${event.debrief ? `Bir dakika birlikte düşünelim: ${event.debrief}` : 'Kararınızı kısaca birbirinize anlatın.'}`.replace(/\s+/g, ' ').trim() });
+    }
   }
   if (phases.length) talk(phases.at(-1), 'review', 'review', { type: 'closing' }, 'calm');
   segments.push({ id: 'S-CLOSING', kind: 'closing', title: 'Kapanış', when: { type: 'closing' }, mood: 'calm',
@@ -89,6 +95,7 @@ function satisfied(segment, ctx) {
   if (w.type === 'always') return true;
   if (w.type === 'phase') return ctx.reachedPhases.includes(w.phase);
   if (w.type === 'event') return ctx.releasedEvents.includes(w.event);
+  if (w.type === 'resolved') return (ctx.resolvedEvents || []).includes(w.event);
   if (w.type === 'closing') return ctx.closing;
   return false;
 }
@@ -99,12 +106,14 @@ export function publicContext({ scenario, workshop, seconds, durationSeconds, it
   const events = (itsm?.events || []).map(e => {
     const record = itsm.records?.find(r => r.event_id === e.id);
     return { id: e.id, title: e.title, process: e.process, priority: e.priority, message: e.message,
-      record: record ? { status: record.status, resolved: !!record.resolved_at, slaBreached: !!record.sla?.breached } : null };
+      record: record ? { status: record.status, resolved: !!record.resolved_at, slaBreached: !!record.sla?.breached } : null,
+      ...(record?.resolved_at && e.debrief ? { debrief: e.debrief } : {}) };
   });
   return {
     workshop: { name: workshop.name, status: workshop.status },
     clock: { elapsedMinutes: Math.floor(seconds / 60), durationMinutes: Math.round(durationSeconds / 60) },
-    phase: phase ? { id: phase.id, name: phase.name, description: phase.description || '' } : null,
+    phase: phase ? { id: phase.id, name: phase.name, description: phase.description || '', ...(phase.lesson ? { lesson: { title: phase.lesson.title, text: phase.lesson.text } } : {}) } : null,
+    guides: (scenario.guides || []).map(g => ({ id: g.id, title: g.title, content: g.content })),
     roles: scenario.roles.map(r => ({ id: r.id, name: r.name, shortName: r.shortName, goal: r.goal, partners: r.partners })),
     releasedEvents: events,
     metrics: itsm?.metrics ? { released: itsm.metrics.released, open: itsm.metrics.open, breached: itsm.metrics.breached, resolved: itsm.metrics.resolved } : null,
@@ -136,6 +145,17 @@ export function leaks(answer, fragments, size = 5) {
     for (let i = 0; i + size <= f.length; i++) if (shingles.has(f.slice(i, i + size).join(' '))) return true;
   }
   return false;
+}
+
+// Kabul edilmiş kartlar ve sonuç metni: katılımcı görünümündeki eğitmen kararından okunur (zaten herkese açıktır).
+function resolvedOf(ctx) { return (ctx.itsm?.records || []).filter(r => r.resolved_at).map(r => r.event_id); }
+function outcomesOf(ctx) {
+  const out = {};
+  for (const id of resolvedOf(ctx)) {
+    const decision = (ctx.itsm?.decisions || []).find(d => d.event_id === id && d.kind === 'evaluate');
+    out[id] = decision?.note?.includes('\nSonuç: ') ? decision.note.split('\nSonuç: ').at(-1) : '';
+  }
+  return out;
 }
 
 const freshState = () => ({ mode: 'ai', muted: false, seq: 0, delivered: [], skipped: [], current: null, log: [], questions: [], modelCalls: 0 });
@@ -173,10 +193,10 @@ export function createFacilitator(options = {}) {
   function progress(ctx) {
     const reachedPhases = []; let end = 0;
     for (const phase of ctx.scenario.phases) { reachedPhases.push(phase.id); end += phase.minutes * 60; if (ctx.seconds < end) break; }
-    return { reachedPhases, releasedEvents: ctx.releasedIds, closing: ctx.workshop.status === 'completed' || !!ctx.itsm?.finale };
+    return { reachedPhases, releasedEvents: ctx.releasedIds, resolvedEvents: resolvedOf(ctx), closing: ctx.workshop.status === 'completed' || !!ctx.itsm?.finale };
   }
   // Anons metni katılımcının gördüğü olay mesajından üretilir (ör. E06'da eğitmen ipucu yerine ortak özet).
-  const scriptFor = ctx => buildRunOfShow(ctx.scenario, persona, ctx.scenario.events.map(e => ({ ...e, message: ctx.publicMessages?.[e.id] ?? e.message })));
+  const scriptFor = ctx => buildRunOfShow(ctx.scenario, persona, ctx.scenario.events.map(e => ({ ...e, message: ctx.publicMessages?.[e.id] ?? e.message })), outcomesOf(ctx));
   function pendingOf(state, script, ctx) {
     const p = progress(ctx);
     return script.filter(s => !state.delivered.includes(s.id) && !state.skipped.includes(s.id) && satisfied(s, p));
@@ -245,13 +265,14 @@ export function createFacilitator(options = {}) {
     else {
       const useModel = brain.provider !== 'offline' && state.modelCalls < maxCalls;
       const responder = useModel ? brain : createBrain({ provider: 'offline', persona });
-      answer = await responder.answer({ question: question.trim(), context: ctx.publicContext });
+      const history = state.questions.filter(q => q.uid === user.id && now - q.at < 20 * 60 * 1000 && !q.flagged).slice(-2).map(q => ({ q: q.question, a: q.answer }));
+      answer = await responder.answer({ question: question.trim(), context: ctx.publicContext, history });
       if (useModel && answer.source === 'model') state.modelCalls += 1;
       if (brain.provider !== 'offline' && answer.source !== 'model') answer.degraded = true;
     }
     let flagged = null;
     if (leaks(answer.text, secretFragments(ctx.scenario, ctx.releasedIds, ctx.publicMessages))) { flagged = 'secret'; answer = { ...answer, text: SECRET_REPLY, kind: 'secret_filtered' }; }
-    const entry = { at: now, askedBy, question: question.trim(), answer: answer.text, source: answer.source, kind: answer.kind, handoff: !!answer.handoff, flagged, degraded: !!answer.degraded };
+    const entry = { at: now, uid: user.id, askedBy, question: question.trim(), answer: answer.text, source: answer.source, kind: answer.kind, handoff: !!answer.handoff, flagged, degraded: !!answer.degraded };
     state.questions.push(entry);
     // Yanıt varsayılan olarak salondaki ortak sese gider; bağlam bunu kapatabilir.
     const spoken = state.mode === 'ai' && ctx.speakAnswers !== false;

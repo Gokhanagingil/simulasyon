@@ -31,7 +31,7 @@ export function learningSummary(state) {
 
 export function learningPage(state) {
   const l=state.itsm.learning;
-  if(!l?.enabled)return '<h1>Bilgi ve öğrenme</h1><p>Bu eski atölyenin paketi korunuyor. Sürümlü bilgi ve öğrenme akışı için eğitmen yeni atölye açmalı.</p>';
+  if(!l?.enabled)return state.itsm.features?.legacyPack===false?'<h1>Bilgi ve öğrenme</h1><p>Bu senaryoda bilgi yönetimi gün sonundaki bilgi kartında, ekip kararıyla işlenir. Oyun rehberindeki kısa kartlar ve Defne her an yardımcı olur.</p>':'<h1>Bilgi ve öğrenme</h1><p>Bu eski atölyenin paketi korunuyor. Sürümlü bilgi ve öğrenme akışı için eğitmen yeni atölye açmalı.</p>';
   const can=op=>l.allowed.includes(op), own=a=>state.user.trainer||a.authorId===state.user.id;
   const ownTransfer=l.transfers.find(t=>t.actorId===state.user.id);
   const sourceEvents=[...new Set(l.articles.map(a=>a.source.eventId))].sort();

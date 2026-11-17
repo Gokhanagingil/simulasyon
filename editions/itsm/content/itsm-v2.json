@@ -1,8 +1,14 @@
 {
   "id": "itsm-v2",
-  "version": "2.0.0-taslak.2",
+  "version": "2.0.0-taslak.3",
   "name": "ITSM · Büyük Açılış Günü",
   "description": "Mavi Vadi’nin büyük açılış günü. Kapıda turnike kuyruğu, katalogdan gelen bir rehber talebi, sesini yükselten bir sponsor, çitteki boşluğu “açık ofis” sanan aslan Atlas ve havuzu üçüncü kez durgunlaşan su aygırı Mümtaz. Önce hizmet, sonra kayıt, en son ekran.",
+  "welcome": {
+    "kicker": "ÖNCE HİZMET. SONRA KAYIT. EN SON EKRAN.",
+    "text": "Turnikede kuyruk, savanda meraklı bir aslan, havuzda sessiz bir su aygırı. Ve hizmeti birlikte ayakta tutan bir ekip.",
+    "quote": "“Benim için her şey P1. Kahvem de P1.”",
+    "quoteBy": "Bay Kaan, sponsor"
+  },
   "engine": "itsm",
   "roles": [
     {
@@ -56,7 +62,7 @@
       "goal": "Teknik parçayı ve uçtan uca hizmeti birlikte geri getir.",
       "responsibility": "CI ilişkilerini inceler, olay müdahalesini yürütür ve onaylı değişikliği uygularsın.",
       "briefing": "Turnike kart okuyucusu yeniden başlatınca dönüyor; bu ay üçüncü kez duruyor. Çit onarımı için iki teknisyenin var ve geçici panel takviyesi bir değişikliktir. En deneyimli usta sensin; ellerin onarımla doluyken herkesi yönetmeye çalışma. Turnike, ağ, sensör, pompalar, B1 ve PA-1’in CI sahibi sensin; bu kayıtların doğruluğundan sen hesap verirsin. Saha ölçümün: P1 de P2 de B1’den besleniyor ve B1 park ağını da besliyor.",
-      "authority": "Karar: teknik seçenek, test ve geri dönüş planı. Yapamam: kendi değişikliğimi onaylama, kendi saha kabulümü yapma.",
+      "authority": "Karar: teknik seçenek, nasıl deneneceği ve geri alma yolu. Yapamam: kendi değişikliğimi onaylama, kendi saha kabulümü yapma.",
       "steps": "Geçici çözümü ve kalıcı işi ayır; değişiklik için risk ve geri dönüş notunu R6’ya ver. Değişiklik bitince CMDB ilişkisini sahada doğrula ve kaydı onayla.",
       "partners": "R3 saha teyidi; R5 tekrar eden arıza; R6 değişiklik; R7 tedarikçi.",
       "output": "Uygulanan çözüm, test sonucu ve geri dönüş planı."
@@ -387,7 +393,7 @@
       "id": "G10",
       "title": "Gün sonu",
       "category": "İyileştirme",
-      "content": "SLA sonuçları deneyim ölçümleriyle birlikte okunur: bekleme, iletişim aralıkları, ertelenen hizmetler. Doğrulanmış geçici çözümler bilgi makalesine dönüşür ve yazan dışında biri tarafından gözden geçirilir. İyileştirme kaydı tek bir hedef, sahip, ölçüt ve kontrol tarihi içerir."
+      "content": "SLA sonuçları deneyimle birlikte okunur: kapıda ne kadar beklendi, haber ne sıklıkla verildi, hangi hizmet ertelendi? Doğrulanmış geçici çözümler bilgi makalesine dönüşür; makaleyi yazan kişi değil, başka bir rol gözden geçirir. İyileştirme kaydı tek bir hedef, sahip, ölçüt ve kontrol tarihi içerir."
     }
   ],
   "events": [
@@ -434,7 +440,13 @@
       "effect": "queue",
       "prerequisites": [],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Kuyruktaki çocuk",
+        "emoji": "🧒",
+        "line": "“Anne, aslanlar da sırada mı bekliyor?”"
+      },
+      "storyLine": "Turnike on kez çağrıldı. Kaç kez kaydedildi?"
     },
     {
       "id": "A1-NERMIN",
@@ -479,7 +491,13 @@
       "effect": "request",
       "prerequisites": [],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Nermin Hoca",
+        "emoji": "👩‍🏫",
+        "line": "“Katalogdan seçtim, formu doldurdum. Sürpriz istemiyorum; söz verdiğinizi istiyorum.”"
+      },
+      "storyLine": "Arızası olmayan bir istek kendi yolundan gidebildi mi?"
     },
     {
       "id": "A1-VIP",
@@ -524,7 +542,13 @@
       "effect": "none",
       "prerequisites": [],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Bay Kaan",
+        "emoji": "🤵",
+        "line": "“Benim için her şey P1. Kahvem de P1.”"
+      },
+      "storyLine": "Sponsorun sesi yüksekti. Öncelik tablosu daha mı yüksek çıktı?"
     },
     {
       "id": "A2-FENCE",
@@ -572,7 +596,13 @@
       "effect": "fence",
       "prerequisites": [],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Atlas",
+        "emoji": "🦁",
+        "line": "“Açık ofis dediniz, ben de duvarları kaldırdım.”"
+      },
+      "storyLine": "Atlas açık ofisi denedi. Ekip kimi lider seçti?"
     },
     {
       "id": "A2-ECHG",
@@ -619,7 +649,13 @@
         "A2-FENCE"
       ],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Korsan",
+        "emoji": "🦜",
+        "line": "“Onaylandı! Onaylandı! …Ne onaylandı?”"
+      },
+      "storyLine": "Korsan yine onayladı. Kayıtta kimin kararı yazıyor?"
     },
     {
       "id": "A2-CALL",
@@ -666,7 +702,13 @@
         "A2-FENCE"
       ],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Nermin Hoca",
+        "emoji": "👩‍🏫",
+        "line": "“Veliler beni arıyor, ben sizi arıyorum. Sizi kim arıyor?”"
+      },
+      "storyLine": "Telefon kaç kez çaldı?"
     },
     {
       "id": "A3-PUMP",
@@ -711,7 +753,13 @@
       "effect": "water",
       "prerequisites": [],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Mümtaz",
+        "emoji": "🦛",
+        "line": "“Su durgun, ben de durgunum. Bugün gözlem değil, dinlenme günüm.”"
+      },
+      "storyLine": "Su döndü. Mümtaz’a zaman tanındı mı?"
     },
     {
       "id": "A3-PRB",
@@ -760,7 +808,13 @@
         "A3-PUMP"
       ],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Mümtaz",
+        "emoji": "🦛",
+        "line": "“Bu filmi üçüncü kez izliyorum. Sonu hep aynı: ‘yeniden başlatıldı’.”"
+      },
+      "storyLine": "“Yedek” pompanın sırrı çözüldü mü?"
     },
     {
       "id": "A3-CAB",
@@ -809,7 +863,13 @@
         "A3-PRB"
       ],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Korsan",
+        "emoji": "🦜",
+        "line": "“Kurul toplandı! Kurul toplandı! Ben de üye miyim?”"
+      },
+      "storyLine": "Kurul masasında kimler vardı, kim eksikti?"
     },
     {
       "id": "A3-CMDB",
@@ -856,7 +916,13 @@
         "A3-CAB"
       ],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Teknisyen Cem",
+        "emoji": "🧑‍🔧",
+        "line": "“Kabloyu ben taktım. Harita kimin?”"
+      },
+      "storyLine": "Haritayı kim düzeltti ve nereden biliyoruz?"
     },
     {
       "id": "A4-SLA",
@@ -901,7 +967,13 @@
       "effect": "none",
       "prerequisites": [],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Bay Kaan",
+        "emoji": "🤵",
+        "line": "“Her şey yeşil mi? Harika. Peki neden herkes kuyruktan bahsediyor?”"
+      },
+      "storyLine": "Pano yeşildi. Rapor dürüst müydü?"
     },
     {
       "id": "A4-KB",
@@ -946,7 +1018,13 @@
       "effect": "knowledge",
       "prerequisites": [],
       "requireBreach": false,
-      "finale": false
+      "finale": false,
+      "scene": {
+        "character": "Elif",
+        "emoji": "👩‍🌾",
+        "line": "“Yarın vardiyada ben yokum. Mümtaz’ın neyi sevdiğini kim bilecek?”"
+      },
+      "storyLine": "Yarınki ekip neyi bilerek başlayacak?"
     },
     {
       "id": "A4-CSI",
@@ -993,7 +1071,13 @@
         "A4-SLA"
       ],
       "requireBreach": false,
-      "finale": true
+      "finale": true,
+      "scene": {
+        "character": "Mümtaz",
+        "emoji": "🦛",
+        "line": "“Bir dilek hakkım olsa: tek bir tane, ama gerçekten yapılsın.”"
+      },
+      "storyLine": "Hangi iyileştirme seçildi ve sahibi kim?"
     }
   ],
   "services": [

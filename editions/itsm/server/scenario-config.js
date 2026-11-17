@@ -66,6 +66,13 @@ export function validateScenario(input) {
     if (!['incident','request','problem','change','knowledge','task'].includes(event.recordType) || !priorities.has(event.priority)) fail(400, `${event.id}: tür veya SLA önceliği geçersiz.`);
     if (!zones.has(event.zone) || !services.has(event.serviceId) || !cis.has(event.ciId)) fail(400, `${event.id}: hizmet, CI veya bölge ilişkisi geçersiz.`);
     if (!effects.includes(event.effect)) fail(400, `${event.id}: desteklenen bir animasyon seçin.`);
+    // Canlı sahne repliği ve gün sonu hikâye satırı isteğe bağlıdır; katılımcıya açık metinlerdir.
+    if (event.scene !== undefined) {
+      if (!event.scene || typeof event.scene !== 'object' || Array.isArray(event.scene)) fail(400, `${event.id}: sahne karakter ve replik içermeli.`);
+      string(event.scene.character, `${event.id} / sahne karakteri`, 60); string(event.scene.line, `${event.id} / sahne repliği`, 240);
+      if (event.scene.emoji !== undefined) string(event.scene.emoji, `${event.id} / sahne simgesi`, 16);
+    }
+    if (event.storyLine !== undefined) string(event.storyLine, `${event.id} / hikâye satırı`, 240);
     if (!Array.isArray(event.prerequisites) || event.prerequisites.some(id => id === event.id || !events.has(id))) fail(400, `${event.id}: ön koşul bulunamadı veya kendisine bağlı.`);
     if (typeof event.requireBreach !== 'boolean' || typeof event.finale !== 'boolean') fail(400, `${event.id}: SLA gözlemi ve final seçeneklerini kontrol edin.`);
     if (event.requireBreach && !['incident','request'].includes(event.recordType)) fail(400, `${event.id}: aşım gözlemi yalnız olay veya talep için seçilebilir.`);

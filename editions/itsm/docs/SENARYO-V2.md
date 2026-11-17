@@ -1,6 +1,6 @@
 # Senaryo v2 · Büyük Açılış Günü
 
-Durum: **150 dakikalık taslak** (4 Kasım 2026). Paket: `content/itsm-v2.json`, kimlik `itsm-v2`, sürüm `2.0.0-taslak.2`. Plan: [YOL-HARITASI-2026-11.md](YOL-HARITASI-2026-11.md) §3.
+Durum: **150 dakikalık taslak** (güncelleme 17 Kasım 2026). Paket: `content/itsm-v2.json`, kimlik `itsm-v2`, sürüm `2.0.0-taslak.3`. Plan: [YOL-HARITASI-2026-11.md](YOL-HARITASI-2026-11.md) §3.
 
 **Kullanıcı kararı (4 Kasım 2026):** 150 dakikalık sürüm. 90 dakikalık kısa sürüm şimdilik yapılmayacak.
 
@@ -51,6 +51,23 @@ Kartların hepsi kapanıp final kartı (`A4-CSI`) da tamamlanınca motor finali 
   - Testler senaryo metninin veriyle tutarlı olduğunu bu fonksiyonla denetler: B1 arızası 15 CI'nın 12'sini ve 5 hizmetin hepsini etkiler; kurulda üç CI sahibi (R2, R3, R4) bulunmalıdır.
   - Faz 3'teki CMDB etki haritası da bu fonksiyonu kullanacak.
 
+## Bir kartın akışı (17 Kasım 2026)
+
+1. Eğitmen kartı gönderir. Defne kartı anonslar; katılımcı ekranında kartın karakteri (ör. 🦁 Atlas, 🤵 Bay Kaan) kendi repliğiyle canlı sahnede görünür.
+2. Sorumlu rol kaydı açar ve üstlenir. **Ekip kararı** bölümünde kartın seçeneklerini görür, ekiple konuşup birini işaretler ve gerekçesini yazar ([ekran](ux-ekip-karari.png)).
+   - Katılımcı yalnız seçenek başlıklarını görür. Sonuç metni, puan ve beklenen çözüm sunucudan hiç gelmez.
+3. Eğitmenin kabul formunda ekibin önerisi seçili ve gerekçesi doldurulmuş gelir; tek tıkla kabul eder ya da başka bir sonuç seçer ([ekran](ux-egitmen-kabul.png)).
+4. Kart kapanınca Defne sonucu ve kartın tartışma sorusunu anlatır. Katılımcı ekranında kısa önizleme olarak da görünür ([ekran](ux-defne-onizleme.png)); kayıt penceresinde "Ekipçe tartışın" kartı belirir.
+5. Gün sonu hikâyesinde her kartın hikâye satırı (`storyLine`) ve tartışma sorusu yer alır.
+
+Pakete eklenen isteğe bağlı alanlar:
+
+- `welcome`: giriş ekranındaki üst satır, kısa metin ve alıntı.
+- `events[].scene`: canlı sahnedeki karakter, simge ve replik.
+- `events[].storyLine`: gün sonu hikâyesindeki kısa satır.
+
+Bu alanların hepsi katılımcıya açıktır. Testler, gizli rol metinleri, beklenen çözümler ve sonuçlardan beş ardışık sözcük tekrar etmediklerini denetler.
+
 ## v1 ile uyum
 
 - Rol kimlikleri (R1–R8) ve bölge kimlikleri v1 ile aynı. Motor kayıt türü yetkilerini (`server/itsm-authority.js`) ve harita bölgelerini bu kimliklere bağlıyor. Rol metinleri v2 için yeniden yazıldı.
@@ -61,12 +78,11 @@ Kartların hepsi kapanıp final kartı (`A4-CSI`) da tamamlanınca motor finali 
 
 ## Bilinen eksikler
 
-- Katılımcı ekranındaki "canlı sahne" karakter repliği v1 olaylarına bağlı. v2 kartlarında Mümtaz ve genel bir replik görünüyor. Bu iş Faz 3'teki "vay" katmanıyla ele alınacak.
 - CMDB etki haritası, savaş odası modu ve gün sonu belgeseli henüz yok (Faz 3).
 - İnsanlarla prova yapılmadı.
 - Katılımcı ekranında v2 kartlarının tamamı elle gözden geçirilmedi.
 
-## Doğrulama (4 Kasım 2026)
+## Doğrulama (4 ve 17 Kasım 2026)
 
 - `test/scenario-v2.test.js` (10 test) şunları doğruluyor:
   - Paket geçerli ve 150 dakika.
@@ -79,3 +95,4 @@ Kartların hepsi kapanıp final kartı (`A4-CSI`) da tamamlanınca motor finali 
 - Yerel sunucu `SCENARIO_PACK=itsm-v2` ile açıldı:
   - Eğitmen konsolu açılışı ve "Tek kural" dersini anlattı ([ekran görüntüsü](senaryo-v2-ders.png)).
   - CMDB tablosu CI sahiplerini gösterdi.
+- 17 Kasım: `test/experience-v2.test.js` (9 test) ekip kararını, Defne'nin sonuç anlatımını, pakete duyarlı arayüz verisini ve soru yanıtlamayı uçtan uca doğruluyor. Yerel sunucuda Playwright turuyla katılımcı (masaüstü ve mobil) ve eğitmen akışı gezildi.

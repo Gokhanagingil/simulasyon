@@ -3,6 +3,42 @@
 // böylece modelin anlattığı tanımlar ile çevrimdışı yanıtlar birbirinden ayrışmaz.
 export const ITIL_TOPICS = [
   {
+    id: 'authority',
+    keys: ['kim karar', 'karar verir', 'kim onaylar', 'yetkim', 'yetki kimde', 'kimin yetkisi'],
+    title: 'Karar yetkisi',
+    answer: 'Her rolün kartında neye karar verebileceği ve neye veremeyeceği yazıyor. Kaydın sorumlu rolü ekip kararını gerekçesiyle sunar; değişikliği değişiklik yetkilisi onaylar, sahayı saha ekibi doğrular, sonucu eğitmen kabul eder. Emin değilseniz rol kartına bakın ya da ilgili role sorun.',
+  },
+  {
+    id: 'ownership',
+    keys: ['ci sahibi', 'sahiplik', 'sahibi kim', 'kaydın sahibi', 'ci owner', 'owner'],
+    title: 'CI sahipliği',
+    answer: 'Her CI’nın bir sahibi vardır. Sahip, CMDB kaydının doğru kalmasından hesap verir; o CI’ya dokunan her değişiklikte görüşü alınır ve iş bitince ilişkiyi doğrular. Hizmet sahibi, CI sahibi ve CI’ya her gün bakan kişi aynı kişi olmak zorunda değildir. Sahibi olmayan bir kayıt, kimsenin bakmadığı bir haritaya benzer.',
+  },
+  {
+    id: 'emergency',
+    keys: ['acil değişiklik', 'ecab', 'emergency change', 'acil onay', 'hızlı onay'],
+    title: 'Acil değişiklik',
+    answer: 'Acil değişiklik, hizmeti korumak ya da büyük bir zararı önlemek için hızlandırılmış değişikliktir. Hızlanmak adım atlamak demek değildir: yetkili kişi ya da acil değişiklik kurulu kısa bir risk ve geri dönüş notuyla karar verir, karar kayda geçer ve uygulamadan sonra mutlaka incelenir. Bir papağanın ya da sponsorun “onaylandı” demesi yetkili onay sayılmaz.',
+  },
+  {
+    id: 'workaround',
+    keys: ['geçici çözüm', 'workaround', 'yeniden başlat', 'restart', 'kalıcı çözüm'],
+    title: 'Geçici ve kalıcı çözüm',
+    answer: 'Geçici çözüm hizmeti hızla geri getirir ama nedeni ortadan kaldırmaz. Olay geçici çözümle kapanabilir; arıza tekrar ediyorsa bir problem kaydına bağlanır, geçici çözüm de bilinen hata kaydında belgelenir. Kalıcı çözüm genellikle bir değişiklikle gelir. “Yeniden başlatıldı” bir çözüm notudur, kök neden değildir.',
+  },
+  {
+    id: 'watermelon',
+    keys: ['yeşil pano', 'karpuz', 'watermelon', 'pano yeşil', 'kullanıcı deneyimi'],
+    title: 'Yeşil pano ve gerçek deneyim',
+    answer: 'Yeşil pano her zaman iyi bir gün demek değildir; buna karpuz etkisi denir: dışı yeşil, içi kırmızı. Kayıtlar zamanında kapansa bile kullanıcı uzun beklemiş ya da belirsizlik yaşamış olabilir. Bu yüzden SLA sonuçlarını bekleme süresi, iletişim aralıkları ve kullanıcı geri bildirimiyle birlikte okuyun.',
+  },
+  {
+    id: 'comms',
+    keys: ['durum bildirimi', 'iletişim ritmi', 'bilgilendirme', 'status update', 'paydaş iletişimi', 'duyuru'],
+    title: 'Olay iletişimi',
+    answer: 'Büyük olayda iletişimin bir ritmi olmalı. İyi bir durum bildirimi kısa olur: ne oldu, kimler etkileniyor, şu an ne yapılıyor ve bir sonraki bildirim ne zaman. Söyleyecek yeni bir şey olmasa bile bir sonraki bildirimin zamanını vermek güven kurar. Teknik ekip onarırken iletişimi başka biri üstlenebilir.',
+  },
+  {
     id: 'incident',
     keys: ['olay yönetimi', 'incident', 'olay', 'arıza', 'kesinti', 'olay kaydı'],
     title: 'Olay yönetimi',
@@ -28,9 +64,9 @@ export const ITIL_TOPICS = [
   },
   {
     id: 'change',
-    keys: ['değişiklik', 'change', 'cab', 'onay', 'geri dönüş', 'rollback', 'acil değişiklik', 'standart değişiklik', 'normal değişiklik'],
+    keys: ['değişiklik', 'change', 'cab', 'onay', 'geri dönüş', 'rollback', 'standart değişiklik', 'normal değişiklik'],
     title: 'Değişiklik etkinleştirme',
-    answer: 'Değişikliğin amacı riskleri değerlendirip başarılı değişiklik sayısını artırmaktır. Standart değişiklik önceden onaylı ve düşük risklidir. Normal değişiklik etki analizi, yetkili onay, uygulama penceresi, test ve geri dönüş planı ister. Acil değişiklik hızlandırılır ama onay ve kayıt atlanmaz. Onayı, yetkisi tanımlı kişi verir; en yüksek ses değil.',
+    answer: 'Değişikliğin amacı riskleri değerlendirip başarılı değişiklik sayısını artırmaktır. Standart değişiklik önceden onaylı ve düşük risklidir. Normal değişiklik etki analizi, yetkili onay, uygulama penceresi, deneme planı ve işler ters giderse geri alma yolu ister. Acil değişiklik hızlandırılır ama onay ve kayıt atlanmaz. Onayı, yetkisi tanımlı kişi verir; en yüksek ses değil.',
   },
   {
     id: 'cmdb',
@@ -81,7 +117,8 @@ export const HANDOFF_REPLY = 'Bu konuyu eğitmenimize bırakıyorum; birazdan si
 export const SECRET_REPLY = 'Bu bilgi bir rolün zarfında duruyor ve oyunun keyfi de onu ekip içinde keşfetmekte. İlgili rolden kanıt isteyin; çalışma notuyla paylaşabilirsiniz.';
 export const DECISION_REPLY = 'Kararı ben veremem, onay da veremem; bu yetki ekibinizde. Size yardımcı olabileceğim şey şu: kararı kim verir, hangi kanıta ihtiyacı var? Bunu birlikte netleştirelim.';
 
-const normalize = text => String(text || '').toLocaleLowerCase('tr').normalize('NFC');
+// "CI" Türkçe küçük harfte "cı" olur; eşleştirmede ı/i farkı yok sayılır (soru ve anahtar aynı biçimde normalleşir).
+const normalize = text => String(text || '').toLocaleLowerCase('tr').normalize('NFC').replace(/ı/g, 'i');
 
 // Çevrimdışı eşleştirme: en çok anahtar sözcükle eşleşen konu seçilir.
 export function matchTopic(question) {
@@ -96,4 +133,26 @@ export function matchTopic(question) {
 
 export function knowledgeDigest() {
   return ITIL_TOPICS.map(t => `- ${t.title}: ${t.answer}`).join('\n');
+}
+
+const words = text => normalize(text).replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length >= 4);
+const STOP = new Set(['nedir', 'neden', 'nasıl', 'bunu', 'şunu', 'olan', 'olarak', 'için', 'gibi', 'daha', 'kadar', 'sonra', 'önce', 'hangi', 'ne zaman', 'bana', 'bize', 'biraz']);
+
+// Paketin herkese açık oyun rehberi kartlarından en ilgili olanı bulur (kısa kurallar, perdeye özel bilgiler).
+export function matchGuide(question, guides = []) {
+  const q = words(question).filter(w => !STOP.has(w));
+  if (!q.length) return null;
+  let best = null, bestScore = 0;
+  for (const guide of guides) {
+    const title = normalize(guide.title), content = normalize(guide.content);
+    const score = q.reduce((n, w) => n + (title.includes(w) ? 3 : 0) + (content.includes(w) ? 1 : 0), 0);
+    if (score > bestScore) { best = guide; bestScore = score; }
+  }
+  return bestScore >= 3 ? best : null;
+}
+
+// Sesli okunacak kısa özet: ilk iki cümle.
+export function shortSpoken(text, sentences = 2) {
+  const parts = String(text || '').match(/[^.!?]+[.!?]+/g) || [String(text || '')];
+  return parts.slice(0, sentences).join(' ').replace(/\s+/g, ' ').trim();
 }

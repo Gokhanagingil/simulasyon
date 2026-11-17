@@ -1,5 +1,5 @@
 MAVİ VADİ · DEVAM KAYDI
-Güncelleme: 4 Kasım 2026 (ikinci oturum), Europe/Istanbul · Claude Code (bulut oturumu)
+Güncelleme: 17 Kasım 2026 (üçüncü oturum), Europe/Istanbul · Claude Code (bulut oturumu)
 
 KORUNAN KARARLAR
 - 4 Kasım 2026, kullanıcı: 6 Kasım tarihi esnetilebilir. Hedef: ITIL süreçlerinin (olay, talep, büyük olay, değişiklik, CMDB) işletildiği, öğretici, "vay" anları olan eğlenceli simülasyon.
@@ -65,6 +65,24 @@ DOĞRULAMA
   - Yerel sunucu v2 ile açıldı; eğitmen dersi anlattı ve CMDB tablosu sahipleri gösterdi (docs/senaryo-v2-ders.png, docs/senaryo-v2-cmdb-sahip.png).
   - İnsan provası: YAPILMADI.
 
+ÜÇÜNCÜ OTURUMDA TAMAMLANAN (17 Kasım 2026)
+- Kullanıcı isteği: UX'i iyi, akışı su gibi, eğitici, AI eğitmenin yönettiği ve soruları yanıtladığı kaliteli bir ITIL simülasyonu. Uygulama v2 ile uçtan uca gezildi (eğitmen, katılımcı masaüstü ve mobil).
+- Pakete duyarlı arayüz: v2'de görünen v1 kalıntıları kaldırıldı.
+  - Giriş ekranı sayıları ve metni paketten geliyor (/api/auth/options özeti).
+  - "Eski atölye" uyarıları, kapalı laboratuvar düğmeleri, pompa/hayvan yetki satırları, baskı saati ve R8 başlangıç ölçümü metinleri yalnız ilgili paketlerde görünüyor.
+  - Bilgi ve öğrenme menüsü öğrenme modeli olmayan pakette gizli. Saat alanında perde adı görünüyor.
+  - Motor her duruma features {animal, learning, pumpLab, legacyPack} ekliyor (server/itsm-engine.js packFeatures).
+- Canlı sahne ve hikâye pakete taşındı: v2'deki 13 karta karakter, simge ve replik (scene) ile gün sonu hikâye satırı (storyLine) eklendi; giriş ekranı metni (welcome).
+- Ekip kararı: sorumlu rol kart seçeneklerini görür (yalnız başlık), birini seçip gerekçesiyle sunar; eğitmen formunda öneri seçili ve gerekçe dolu gelir, tek tıkla kabul edilir. Kapanan kayıtta "Ekipçe tartışın" kartı görünür.
+- Defne:
+  - Ana uygulamada her ekranda Defne paneli (public/defne-dock.js): şu an anlatılan, perdenin dersi, soru sor, eğitmen kontrolleri.
+  - Kart kapanınca sonuç ve tartışma sorusunu anlatan S-RESULT bölümü.
+  - Modele perde dersi, rehber kartları ve kapanmış kartların tartışma soruları gidiyor; aynı katılımcının son iki sorusu devam bağlamı olarak ekleniyor.
+  - Çevrimdışı bilgi tabanına 6 yeni konu ve rehber eşleme eklendi.
+  - Düzeltilen hatalar: "CI" → "cı" eşleşmeme; "nasıl onaylanır" sorusunun karar isteği sanılması; "değişiklik nedir" yanıtının gizli bilgi filtresine takılması.
+- Korumalı dosyalar: public/itsm.js ve server/handler.js bilinçli olarak değişti; hash testi tarih notuyla güncellendi.
+- Doğrulama: npm test 273 test, 272 geçti, 1 atlandı, 0 başarısız (Playwright yerel node_modules'a bağlıyken). Yeni: test/experience-v2.test.js (9 test). npm run check geçti. İnsan provası YAPILMADI.
+
 AÇIK İŞLER
 1. Senaryo v2: 150 dk taslak tamam. Kullanıcı kararı bekleniyor: Elif ve rehber ekibi CI olarak kalsın mı (öneri: CI değil, CI sahibi/sorumlusu)? Bunun dışında insan provası gerekiyor.
 2. "Vay" katmanı: savaş odası modu, CMDB etki haritası, gün sonu belgeseli.
@@ -75,7 +93,7 @@ AÇIK İŞLER
 5. Yayın ortamı kararı (ör. kendi Cloudflare hesabı) ve PR #4 merge kararı.
 
 SIRADAKİ UYGULANABİLİR ADIM
-Faz 3 "vay" katmanının ilk parçası: public/cmdb-impact.js'i kullanan CMDB etki haritası. Bir CI'ya tıklanınca bağlı CI'lar, hizmetler ve CI sahipleri kırmızıya döner. Ardından savaş odası modu (A2-FENCE) ve v2 kartları için canlı sahne replikleri.
+Faz 3 "vay" katmanı: public/cmdb-impact.js'i kullanan CMDB etki haritası (bir CI'ya tıklanınca bağlı CI'lar, hizmetler ve CI sahipleri kırmızıya döner), ardından A2-FENCE için savaş odası modu. Sonra 8 kişilik sentetik koşu ve insan provası.
 
 KULLANIM / ÜCRET
 - Ücretli API çağrısı yapılmadı. Plan limiti bu oturumda işi kesmedi.
